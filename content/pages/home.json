@@ -87,13 +87,5 @@
       "label": "Meet the team",
       "href": "/leadership"
     }
-  },
-  "insights": {
-    "heading": "From our notebook",
-    "link": {
-      "label": "All articles",
-      "href": "/insights"
-    },
-    "count": 3
   }
 }

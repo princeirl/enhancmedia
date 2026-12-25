@@ -272,32 +272,6 @@
           "type": "link"
         }
       ]
-    },
-    {
-      "name": "insights",
-      "label": "Articles",
-      "type": "object",
-      "fields": [
-        {
-          "name": "heading",
-          "label": "Heading",
-          "type": "text",
-          "required": true
-        },
-        {
-          "name": "link",
-          "label": "Link",
-          "type": "link"
-        },
-        {
-          "name": "count",
-          "label": "Articles shown",
-          "type": "number",
-          "min": 0,
-          "max": 12
-        }
-      ],
-      "help": "Shown only when an article is published."
     }
   ]
 }

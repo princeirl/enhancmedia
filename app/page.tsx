@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArticleCard, ButtonLink, CtaBand, DraftMark, Portrait, ProjectCard, SectionHeading } from "@/components/ui";
-import { industries, insights, page, services, team, work } from "@/lib/content";
+import { ButtonLink, CtaBand, DraftMark, Portrait, ProjectCard, SectionHeading } from "@/components/ui";
+import { industries, page, services, team, work } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 const h = page("home");
@@ -18,7 +18,6 @@ function Phone({ src, alt, className = "" }: { src: string; alt: string; classNa
 
 export default function Home() {
   const projects = work().slice(0, h.work.count);
-  const articles = insights().slice(0, h.insights.count);
   const people = team();
 
   return (
@@ -149,21 +148,6 @@ export default function Home() {
           </ul>
         </div>
       </section>
-
-      {/* Articles: only when published (drafts in preview) */}
-      {articles.length > 0 && (
-        <section className="bg-paper py-20 md:py-28">
-          <div className="container-x">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <SectionHeading title={h.insights.heading} />
-              <ButtonLink href={h.insights.link.href} variant="text" className="self-start md:self-auto">{h.insights.link.label}</ButtonLink>
-            </div>
-            <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
-              {articles.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Leadership */}
       <section className="bg-paper py-20 md:py-28">

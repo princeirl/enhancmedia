@@ -16,20 +16,20 @@ export default function Leadership() {
         lead={c.hero.lead}
         art={c.hero.art}
       />
-      <section className="bg-white py-24 md:py-32">
+      <section className="bg-white py-14 md:py-28">
         <div className="container-x">
-          <ul className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-3">
             {people.map((p, i) => (
               <li key={p.slug} className="reveal group" style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
                 <Portrait person={p} />
-                <div className="mt-7 border-t border-line pt-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <h2 className="font-heading text-2xl font-semibold text-ink">{p.name}</h2>
+                <div className="mt-4 sm:mt-7 sm:border-t sm:border-line sm:pt-6">
+                  <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                    <h2 className="font-heading text-lg font-semibold text-ink sm:text-2xl">{p.name}</h2>
                     <DraftMark item={p} />
                   </div>
                   <p className="mt-2 text-[0.95rem] font-semibold text-gold-ink">{p.role}</p>
                   {(p.summary || p.bio) && (
-                    <p className="mt-4 leading-relaxed text-muted">{p.summary ?? p.bio}</p>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-muted sm:mt-4 sm:text-base">{p.summary ?? p.bio}</p>
                   )}
                   {p.linkedin && (
                     <a

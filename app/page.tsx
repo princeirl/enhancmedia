@@ -18,7 +18,7 @@ function Phone({ src, alt, className = "" }: { src: string; alt: string; classNa
 
 export default function Home() {
   const projects = work().slice(0, h.work.count);
-  const people = team();
+  const people = team().slice(0, h.leadership.count);
 
   return (
     <>
@@ -156,14 +156,16 @@ export default function Home() {
             <SectionHeading title={h.leadership.heading} />
             <ButtonLink href={h.leadership.link.href} variant="text" className="self-start md:self-auto">{h.leadership.link.label}</ButtonLink>
           </div>
-          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-3 gap-3 sm:gap-8 md:mt-12">
             {people.map((p) => (
-              <li key={p.slug} className="reveal group">
-                <Portrait person={p} />
-                <h3 className="mt-5 font-heading text-xl font-semibold text-ink">{p.name}</h3>
-                <p className="mt-1 font-semibold text-gold-ink">{p.role}</p>
+              <li key={p.slug} className="reveal">
+                <Link href="/leadership" className="group block">
+                  <Portrait person={p} />
+                  <h3 className="mt-3 font-heading text-base font-semibold leading-snug text-ink sm:mt-5 sm:text-xl">{p.name}</h3>
+                  <p className="mt-1 text-sm font-semibold leading-snug text-gold-ink sm:text-base">{p.role}</p>
+                </Link>
                 <DraftMark item={p} />
-                {p.summary && <p className="mt-3 leading-relaxed text-muted">{p.summary}</p>}
+                {p.summary && <p className="mt-3 hidden leading-relaxed text-muted md:block">{p.summary}</p>}
               </li>
             ))}
           </ul>

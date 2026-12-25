@@ -270,8 +270,16 @@
           "name": "link",
           "label": "Link",
           "type": "link"
+        },
+        {
+          "name": "count",
+          "label": "People shown",
+          "type": "number",
+          "min": 0,
+          "max": 6
         }
-      ]
+      ],
+      "help": "Shows the first people in the Leadership list. Everyone appears on the Leadership page."
     }
   ]
 }

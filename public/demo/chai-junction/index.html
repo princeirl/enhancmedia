@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Chai Junction demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:500 800;font-display:swap;src:url(/demo/chai-junction/fonts/baloo-2-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:"Baloo 2";font-weight:500 800;font-display:swap;src:url(/demo/chai-junction/fonts/baloo-2-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(/demo/chai-junction/fonts/mukta-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Mukta;font-weight:600 700;font-display:swap;src:url(/demo/chai-junction/fonts/mukta-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19130f);--ink:light-dark(#1c1410,#fbf3e4);--soft:light-dark(#6a5a52,#c9b8a8);--line:light-dark(#e4dad3,#40332b);--field:light-dark(#fff,#261d17);--yel:#ffd01f;--mar:#7b1626;--link:light-dark(#7b1626,#ffd01f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(28px,5vw,40px)}h3{font-size:20px}p{margin:0}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,.btn{font:700 16px/1.2 Mukta,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.solid{background:var(--mar);color:#fff;border-color:var(--mar)}
+:focus-visible{outline:3px solid #2b7de0;outline-offset:2px}
+input,select{font:16px Mukta,sans-serif;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#1c1410;color:#fff;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px);flex-wrap:wrap}
+.top span{font-size:14px}.top nav{display:flex;gap:6px}.top button{border-color:transparent;padding:8px 14px}.top [aria-pressed=true]{background:var(--yel);color:#1c1410}
+</style>
+<div class="top"><span>Demo: cafe, menu aur customers kalpanik hain</span>
+<nav aria-label="View"><button id="tabC" aria-pressed="true">Customer view</button><button id="tabO" aria-pressed="false">Owner view</button></nav></div>
+
+<main id="cust">
+<style>
+.hero{display:block;width:100%;height:clamp(250px,54vw,440px);background:#f5a35c}
+.intro{background:var(--yel);color:#1c1410}.intro .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.intro p{font-size:18px;margin-top:6px}
+</style>
+<svg class="hero" viewBox="0 0 720 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Station platform par Chai Junction ka peela board, peeche train aur aage garam chai ke kulhad">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+<linearGradient id="k" x1="0" x2="1"><stop offset="0" stop-color="#d9793f"/><stop offset="1" stop-color="#a94e22"/></linearGradient>
+<g id="cup"><path d="M0 0h64l-9 70q-1 6-7 6H16q-6 0-7-6z" fill="url(#k)"/><path d="M44 0h20l-9 70q-1 6-7 6h-8z" fill="#8c3c18" opacity=".45"/><path d="M4 22h56M6 32h52" stroke="#8c3c18" stroke-width="2.5"/><ellipse cx="32" cy="0" rx="32" ry="8" fill="#e59058"/><ellipse cx="32" cy="1" rx="26" ry="5.5" fill="#8a4a20"/><path d="M22-11q-6-6 0-11t0-10M40-11q-6-6 0-11t0-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/></g></defs>
+<path fill="url(#s)" d="M0 0h720v460H0z"/><circle cx="596" cy="120" r="44" fill="#fff0c4"/>
+<path d="M0 190q90-46 190-14t210-14 320 12v90H0z" fill="#d9824f"/>
+<g><path fill="#7b1626" d="M-10 172h740v136H-10z"/><path fill="#5a0d1a" d="M-10 172h740v14H-10zM-10 288h740v20H-10z"/><path fill="#ffd01f" d="M-10 262h740v7H-10z"/>
+<g fill="#ffe9b0"><path d="M14 202h54v42H14zM84 202h54v42H84zM582 202h54v42h-54zM652 202h54v42h-54z"/></g></g>
+<path fill="#c9b8a8" d="M0 308h720v152H0z"/><path fill="#ffd01f" d="M0 308h720v9H0z"/><path fill="#a99688" d="M0 340h720v120H0z"/>
+<path fill="#3a2c26" d="M196 232h14v104h-14zM510 232h14v104h-14z"/>
+<rect x="158" y="118" width="404" height="128" rx="8" fill="#1c1410"/><rect x="164" y="124" width="392" height="116" rx="5" fill="#ffd01f"/>
+<text x="360" y="176" text-anchor="middle" font-family="'Baloo 2',Mukta,sans-serif" font-weight="800" font-size="50" fill="#1c1410">चाय जंक्शन</text>
+<text x="360" y="224" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="40" fill="#1c1410">CHAI JUNCTION</text>
+<path d="M250 357h220v10H250z" fill="#5b3a26"/><use href="#cup" x="280" y="283"/><use href="#cup" x="376" y="283"/>
+</svg>
+<section class="intro band" style="padding-block:24px"><div class="in"><div><h1>Agla stop, garam chai</h1><p>Menu dekhiye aur order counter par dijiye.</p></div><a class="btn solid" href="#club">Birthday par free dessert</a></div></section>
+
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;margin:18px 0 6px;padding:4px}.cats button{flex:none;border-color:var(--line)}.cats [aria-pressed=true]{background:var(--mar);color:#fff;border-color:var(--mar)}
+#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:48px}
+.dish{display:grid;grid-template-columns:18px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dish i{width:16px;height:16px;border:2px solid #16803a;display:grid;place-items:center;margin-top:5px}.dish i::after{content:"";width:7px;height:7px;border-radius:50%;background:#16803a}
+.dish b{font-size:18px}.dish small{display:block;font-size:15px;color:var(--soft)}.dish strong{font:800 21px "Baloo 2",sans-serif}
+</style>
+<section class="band"><div class="in"><h2>Menu</h2><div class="cats" id="cats"></div><div id="menu"></div><p style="font-size:14px;color:var(--soft);margin-top:14px">Sab items veg hain. Rates namune ke liye hain.</p></div></section>
+
+<style>
+.club{background:var(--mar);color:#fff}.club .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:start}
+.club ul{padding-left:20px;margin:16px 0 0;font-size:18px}.card{background:var(--bg);color:var(--ink);padding:22px;border-radius:12px}
+.card label{display:block;font-weight:700;margin-top:14px}.card label:first-child{margin-top:0}.two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.card .ok{display:grid;grid-template-columns:26px 1fr;gap:10px;font-weight:400;font-size:16px}.ok input{min-height:0;width:24px;height:24px;margin:0;accent-color:var(--mar)}
+.err{color:light-dark(#b3101f,#ff9a9a);font-weight:700;min-height:26px;margin:8px 0}
+.ticket{background:var(--yel);color:#1c1410;border-radius:12px;padding:24px;text-align:center}.ticket output{display:block;font:800 38px/1.1 "Baloo 2",sans-serif;border-block:3px dashed #1c1410;padding:14px 0 10px;margin:14px 0}
+.ticket button{margin-top:14px}
+</style>
+<section class="club band" id="club"><div class="in">
+<div><h2>Birthday Club</h2><ul><li>Birthday par dessert hamari taraf se</li><li>5 din pehle WhatsApp par yaad dilayenge</li><li>Join karna free hai, STOP likhkar kabhi bhi band karein</li></ul></div>
+<div><form class="card" id="form" novalidate>
+<label for="nm">Aapka naam</label><input id="nm" autocomplete="name" maxlength="40">
+<label for="ph">WhatsApp number</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 digit" maxlength="16">
+<label for="dd">Birthday</label><div class="two"><select id="dd" aria-label="Din"></select><select id="mm" aria-label="Mahina"></select></div>
+<label class="ok" for="yes"><input type="checkbox" id="yes"><span>Haan, Chai Junction mujhe WhatsApp par birthday aur offer messages bhej sakta hai.</span></label>
+<p class="err" id="err" role="alert"></p><button class="solid" style="width:100%">Birthday Club join karein</button>
+<p style="font-size:14px;color:var(--soft);margin-top:10px">Demo form: data kahin save nahi hota, page band karte hi mit jata hai.</p></form>
+<div class="ticket" id="done" hidden tabindex="-1"><h3 id="hi"></h3><output id="code"></output><p>Birthday wale hafte mein yeh code counter par dikhaiye.</p><button class="solid" id="go">Owner ko kya dikhega?</button> <button id="again">Naya customer</button></div></div>
+</div></section>
+</main>
+
+<main id="own" hidden>
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin-top:20px}.figs b{display:block;font:800 clamp(36px,7vw,54px)/1 "Baloo 2",sans-serif}
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:20px}
+.msg{border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}.msg.new{border-color:var(--link)}
+.msg q{quotes:none;background:light-dark(#dcf5d2,#1f4430);padding:12px 14px;border-radius:12px 12px 12px 2px;font-size:16px;white-space:pre-line}
+.msg div{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.why{color:var(--soft);font-size:15px}
+.redeem{background:var(--yel);color:#1c1410}.redeem form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:end;margin-top:16px}.redeem label{font-weight:700}.redeem input{background:#fff;color:#1c1410;border-color:#1c1410}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7em 1fr;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--soft)}}
+</style>
+<section class="band" style="background:var(--mar);color:#fff"><div class="in"><h1>Aaj ka kaam</h1><p style="margin-top:6px" id="today"></p><div class="figs" id="figs"></div></div></section>
+<section class="band"><div class="in"><h2>Aaj bhejne wale messages</h2><p style="margin-top:6px;color:var(--soft)">Neeche ke customers namune ke hain. Form bharne par naya customer sabse upar aayega.</p><div class="msgs" id="msgs"></div></div></section>
+<section class="redeem band"><div class="in"><h2>Customer code lekar aaya?</h2><form id="rf" novalidate><div><label for="rc">Offer code</label><input id="rc" autocomplete="off" placeholder="Jaise CJ-4821"></div><div><label for="rb">Bill (₹)</label><input id="rb" inputmode="numeric" placeholder="1200"></div><button class="solid">Code use karein</button></form><p id="rr" role="status" style="font-weight:700;margin-top:12px;min-height:26px">Try karein: CJ-4821 aur bill 1200</p></div></section>
+<section class="band"><div class="in"><h2>Customer list</h2><table class="stack"><thead><tr><th>Naam</th><th>WhatsApp</th><th>Birthday</th><th>Aakhri visit</th><th>Code</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const menu={Chai:[['Kulhad masala chai','Adrak, elaichi, mitti ka kulhad',30],['Tandoori chai','Tandoor mein tapa kulhad',50],['Kesar chai','Kesar aur elaichi',60],['Lemon honey tea','Bina doodh',50]],Coffee:[['Filter coffee','Steel tumbler mein',60],['Cappuccino','Double shot',110],['Cold coffee','Ice cream ke saath',130]],Snacks:[['Bun maska','Taza bun, white butter',50],['Paneer pakoda','6 piece, hari chutney',120],['Masala maggi','Matar, pyaaz, cheese',80],['Grilled veg sandwich','Aloo, shimla mirch, cheese',110]],Dessert:[['Gulab jamun','2 piece, garam',60],['Brownie with ice cream','Chocolate sauce',140]]};
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const add=n=>new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+n),gap=d=>Math.round((d-t0)/864e5),fmt=d=>d.getDate()+' '+M[d.getMonth()];
+const next=(d,m)=>{let x=new Date(t0.getFullYear(),m,d);return x<t0?new Date(t0.getFullYear()+1,m,d):x};
+let list=[['Riya Srivastava','98XXX XX210',5,-12,'CJ-4821'],['Aman Kesarwani','97XXX XX884',0,-20,'CJ-3307'],['Neha Tripathi','99XXX XX145',74,-38,'CJ-9152'],['Saif Ahmad','88XXX XX672',121,-46,'CJ-6640'],['Pooja Yadav','70XXX XX539',33,-6,'CJ-2718'],['Vikas Gupta','94XXX XX301',-9,-9,'CJ-5093',1480],['Anjali Mishra','63XXX XX927',-17,-17,'CJ-8364',960]].map(a=>{const b=add(a[2]);return{n:a[0],p:a[1],d:b.getDate(),m:b.getMonth(),v:a[3],c:a[4],bill:a[5]||0}});
+let cat='Sab',sent={};
+
+const drawMenu=()=>{$('cats').innerHTML=['Sab',...Object.keys(menu)].map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+$('menu').innerHTML=Object.keys(menu).filter(c=>cat==='Sab'||c===cat).flatMap(c=>menu[c]).map(x=>`<div class="dish"><i role="img" aria-label="Veg"></i><div><b>${x[0]}</b><small>${x[1]}</small></div><strong>₹${x[2]}</strong></div>`).join('')};
+$('cats').onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;drawMenu()}};
+
+const first=n=>n.split(' ')[0];
+const plan=x=>{const b=next(x.d,x.m),g=gap(b),end='\nBand karne ke liye STOP likhein.';
+if(x.isNew||(g>0&&g<=5))return{w:x.isNew?(g>5?'Naya customer. Yeh message '+fmt(add(g-5))+' ko jayega':'Naya customer. Yeh message aaj jayega'):`Birthday ${g} din baad`,t:g===0?`Happy birthday ${first(x.n)}! Aaj aapka dessert Chai Junction ki taraf se free hai.\nCode: ${x.c}`+end:`Namaste ${first(x.n)}! ${fmt(b)} ko aapka birthday hai. Doston ke saath Chai Junction aaiye, dessert hamari taraf se.\nCode: ${x.c}\nTable ke liye BOOK likhein.`+end};
+if(g===0)return{w:'Aaj birthday hai',t:`Happy birthday ${first(x.n)}! Aaj aapka dessert Chai Junction ki taraf se free hai.\nCode: ${x.c}`+end};
+if(x.v<=-30)return{w:`${-x.v} din se nahi aaye`,t:`Namaste ${first(x.n)}, bahut din ho gaye! Is hafte aaiye, ek masala chai hamari taraf se.\nCode: ${x.c}`+end}};
+const draw=()=>{
+$('today').textContent=fmt(t0)+' '+t0.getFullYear()+', Chai Junction';
+const due=list.map((x,i)=>({x,i,p:x.bill?null:plan(x)})).filter(o=>o.p).sort((a,b)=>(b.x.isNew||0)-(a.x.isNew||0)||b.i*(b.x.isNew||0)-a.i*(a.x.isNew||0));
+const sale=list.reduce((s,x)=>s+x.bill,0),used=list.filter(x=>x.bill).length;
+$('figs').innerHTML=[[list.length,'customers list mein'],[due.filter(o=>!sent[o.x.c]).length,'messages baaki'],[used,'codes use hue'],['₹'+sale.toLocaleString('en-IN'),'offer se sale']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+$('msgs').innerHTML=due.map(({x,p})=>`<article class="msg${x.isNew?' new':''}"><h3>${esc(x.n)}</h3><span class="why">${p.w}</span><q>${esc(p.t)}</q><div>${x.isNew?`<a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/91${x.p}?text=${encodeURIComponent(p.t)}">WhatsApp mein kholein</a>`:''}<button data-copy="${x.c}">Copy</button><button data-sent="${x.c}" aria-pressed="${!!sent[x.c]}">${sent[x.c]?'Bhej diya ✓':'Bhej diya?'}</button></div></article>`).join('');
+$('rows').innerHTML=list.slice().reverse().map(x=>`<tr><td data-l="Naam"><b>${esc(x.n)}</b></td><td data-l="WhatsApp">${esc(x.p)}</td><td data-l="Birthday">${x.d} ${M[x.m]}</td><td data-l="Aakhri visit">${x.v?-x.v+' din pehle':'Aaj'}</td><td data-l="Code">${x.c}${x.bill?' (₹'+x.bill.toLocaleString('en-IN')+')':''}</td></tr>`).join('')};
+$('msgs').onclick=async e=>{const b=e.target,c=b.dataset.copy,s=b.dataset.sent;
+if(c){try{await navigator.clipboard.writeText(plan(list.find(x=>x.c===c)).t);b.textContent='Copy ho gaya'}catch{b.textContent='Text dabakar copy karein'}}
+if(s){sent[s]=!sent[s];draw()}};
+
+const view=(o,top=true)=>{$('cust').hidden=o;$('own').hidden=!o;$('tabC').setAttribute('aria-pressed',!o);$('tabO').setAttribute('aria-pressed',o);if(top)scrollTo(0,0)};
+$('tabC').onclick=()=>view(false);$('tabO').onclick=$('go').onclick=()=>view(true);
+$('dd').innerHTML='<option value="">Din</option>'+Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
+$('mm').innerHTML='<option value="">Mahina</option>'+M.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+
+const bad=(id,m)=>{$('err').textContent=m;$(id).focus()};
+$('form').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim(),p=$('ph').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,''),d=+$('dd').value,m=$('mm').value;
+if(!n)return bad('nm','Apna naam likhein.');
+if(!/^[6-9]\d{9}$/.test(p))return bad('ph','Sahi 10 digit ka mobile number likhein.');
+if(!d||m==='')return bad(d?'mm':'dd','Birthday ka din aur mahina chunein.');
+if(new Date(2024,+m,d).getMonth()!==+m)return bad('dd','Yeh tareekh is mahine mein nahi hoti.');
+if(!$('yes').checked)return bad('yes','Message bhejne ki permission ke liye tick karein.');
+if(list.some(x=>x.p===p))return bad('ph','Yeh number pehle se club mein hai.');
+let c;do c='CJ-'+(1000+Math.floor(Math.random()*9000));while(list.some(x=>x.c===c));
+list.push({n,p,d,m:+m,v:0,c,bill:0,isNew:1});$('err').textContent='';$('form').reset();ticket(list.at(-1));draw();$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})};
+const ticket=x=>{$('hi').textContent=first(x.n)+', aap club mein hain!';$('code').textContent=x.c;$('form').hidden=true;$('done').hidden=false};
+$('again').onclick=()=>{$('form').hidden=false;$('done').hidden=true;$('nm').focus()};
+
+$('rf').onsubmit=e=>{e.preventDefault();let c=$('rc').value.trim().toUpperCase().replace(/\s/g,'');if(/^\d{4}$/.test(c))c='CJ-'+c;const x=list.find(y=>y.c===c),b=+$('rb').value.replace(/[^\d.]/g,'');
+const say=m=>$('rr').textContent=m;if(!x)return say('Yeh code list mein nahi hai.');if(x.bill)return say('Yeh code pehle hi use ho chuka hai.');if(!(b>0))return say('Bill ki rakam likhein.');
+x.bill=Math.round(b);x.v=0;$('rf').reset();draw();say(x.n+' ka code use ho gaya. ₹'+x.bill.toLocaleString('en-IN')+' sale mein jud gaye.')};
+
+const F=['nm','ph','dd','mm','rc','rb'],start=s=>{if(s?.list){list=s.list;sent=s.sent;cat=s.cat;F.forEach(i=>$(i).value=s.f[i]||'');$('yes').checked=!!s.yes;if(s.own)view(true,false);if(s.done){const x=list.filter(y=>y.isNew).at(-1);if(x)ticket(x)}}drawMenu();draw()};
+start();
+}
+</script>
+</body>
+</html>

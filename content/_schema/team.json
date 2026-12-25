@@ -56,6 +56,14 @@
         "help": "Portrait, 4:5, about 1200×1500."
       },
       {
+        "name": "avatar",
+        "label": "Round photo",
+        "type": "image",
+        "nullable": true,
+        "optional": true,
+        "help": "A square photo with the face in the middle. Without it, the main photo is used."
+      },
+      {
         "name": "bio",
         "label": "Biography",
         "type": "textarea",

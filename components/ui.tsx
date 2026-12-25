@@ -251,6 +251,20 @@ export function Portrait({ person, className = "" }: { person: Person; className
   );
 }
 
+/** A small round photo, with initials when there is none yet. */
+export function Avatar({ person, className = "" }: { person: Person; className?: string }) {
+  const src = person.avatar ?? person.photo;
+  return (
+    <span className={`flex aspect-square items-center justify-center overflow-hidden rounded-full bg-[#e4e1da] font-heading text-3xl font-semibold text-gold-ink ${className}`}>
+      {src ? (
+        <img src={src} alt={`${person.name}, ${person.role}`} width={480} height={480} className="h-full w-full object-cover object-top" loading="lazy" draggable={false} />
+      ) : (
+        person.name.split(" ").map((p) => p[0]).slice(0, 2).join("")
+      )}
+    </span>
+  );
+}
+
 // ---------- Work ----------
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   return (

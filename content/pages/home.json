@@ -87,6 +87,8 @@
       "label": "Meet the team",
       "href": "/leadership"
     },
-    "count": 3
+    "count": 12,
+    "previous": "Previous people",
+    "next": "More people"
   }
 }

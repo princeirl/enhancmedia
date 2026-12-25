@@ -1,4 +1,4 @@
-import { CtaBand, DraftMark, PageHero, Portrait } from "@/components/ui";
+import { Avatar, CtaBand, DraftMark, PageHero } from "@/components/ui";
 import { page, shared, team } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
@@ -21,8 +21,8 @@ export default function Leadership() {
           <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-3">
             {people.map((p, i) => (
               <li key={p.slug} className="reveal group" style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
-                <Portrait person={p} />
-                <div className="mt-4 sm:mt-7 sm:border-t sm:border-line sm:pt-6">
+                <Avatar person={p} className="w-28 sm:w-40" />
+                <div className="mt-5">
                   <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                     <h2 className="font-heading text-lg font-semibold text-ink sm:text-2xl">{p.name}</h2>
                     <DraftMark item={p} />

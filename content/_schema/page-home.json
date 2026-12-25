@@ -276,10 +276,20 @@
           "label": "People shown",
           "type": "number",
           "min": 0,
-          "max": 6
+          "max": 24
+        },
+        {
+          "name": "previous",
+          "label": "Left arrow (for screen readers)",
+          "type": "text"
+        },
+        {
+          "name": "next",
+          "label": "Right arrow (for screen readers)",
+          "type": "text"
         }
       ],
-      "help": "Shows the first people in the Leadership list. Everyone appears on the Leadership page."
+      "help": "People slide from side to side. Everyone also appears on the Leadership page."
     }
   ]
 }

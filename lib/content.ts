@@ -194,6 +194,7 @@ export type Person = {
   name: string;
   role: string;
   photo: string | null;
+  avatar?: string | null;
   bio: string | null;
   summary: string | null;
   linkedin: string | null;

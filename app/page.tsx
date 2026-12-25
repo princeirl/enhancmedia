@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ButtonLink, CtaBand, DraftMark, Portrait, ProjectCard, SectionHeading } from "@/components/ui";
+import { Avatar, ButtonLink, CtaBand, DraftMark, ProjectCard, SectionHeading } from "@/components/ui";
+import { SlideRow } from "@/components/SlideRow";
 import { industries, page, services, team, work } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
@@ -156,19 +157,19 @@ export default function Home() {
             <SectionHeading title={h.leadership.heading} />
             <ButtonLink href={h.leadership.link.href} variant="text" className="self-start md:self-auto">{h.leadership.link.label}</ButtonLink>
           </div>
-          <ul className="mt-10 grid grid-cols-3 gap-3 sm:gap-8 md:mt-12">
+          <SlideRow previous={h.leadership.previous} next={h.leadership.next} label={h.leadership.heading}>
             {people.map((p) => (
-              <li key={p.slug} className="reveal">
-                <Link href="/leadership" className="group block">
-                  <Portrait person={p} />
-                  <h3 className="mt-3 font-heading text-base font-semibold leading-snug text-ink sm:mt-5 sm:text-xl">{p.name}</h3>
-                  <p className="mt-1 text-sm font-semibold leading-snug text-gold-ink sm:text-base">{p.role}</p>
+              <li key={p.slug} className="w-[42%] shrink-0 snap-start sm:w-[calc((100%-4rem)/3)]">
+                <Link href={h.leadership.link.href} className="block" draggable={false}>
+                  <Avatar person={p} className="w-28 sm:w-36" />
+                  <h3 className="mt-5 font-heading text-lg font-semibold leading-snug text-ink sm:text-xl">{p.name}</h3>
+                  <p className="mt-1 text-[0.95rem] font-semibold leading-snug text-gold-ink sm:text-base">{p.role}</p>
                 </Link>
                 <DraftMark item={p} />
-                {p.summary && <p className="mt-3 hidden leading-relaxed text-muted md:block">{p.summary}</p>}
+                {p.summary && <p className="mt-3 hidden max-w-sm leading-relaxed text-muted md:block">{p.summary}</p>}
               </li>
             ))}
-          </ul>
+          </SlideRow>
         </div>
       </section>
 

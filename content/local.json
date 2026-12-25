@@ -140,5 +140,35 @@
     "showClub": false,
     "showInGoogle": false,
     "demo": true
+  },
+  {
+    "slug": "my-first-cafe",
+    "status": "draft",
+    "name": "CAFE NAME",
+    "localName": null,
+    "tagline": "Good food, good time",
+    "intro": "See the menu and order at the counter.",
+    "theme": "coffee",
+    "logo": null,
+    "cover": null,
+    "address": null,
+    "hours": null,
+    "phone": null,
+    "whatsapp": null,
+    "mapUrl": null,
+    "menu": [],
+    "menuNote": "",
+    "offer": {
+      "title": "Free dessert on your birthday",
+      "points": [
+        "A free dessert from us on your birthday",
+        "We remind you on WhatsApp before the day",
+        "Free to join. Reply STOP anytime to stop messages"
+      ],
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeEVZhJCJtEeP9NLjbpMcJwgiZUKMBIvoDkDnyjc0_LaO4WOg/viewform"
+    },
+    "showClub": false,
+    "showInGoogle": false,
+    "demo": false
   }
 ]

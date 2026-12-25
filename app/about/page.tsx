@@ -65,7 +65,7 @@ export default function About() {
           <ul className="mt-7 md:mt-14 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
               <li key={s.slug} className="reveal border-b border-line sm:odd:border-r lg:border-r lg:[&:nth-child(4n)]:border-r-0">
-                <Link href={`/services/${s.slug}`} className="group block py-3.5 transition md:p-6-colors hover:bg-paper">
+                <Link href={`/services/${s.slug}`} className="group block py-3.5 transition-colors md:p-6 hover:bg-paper">
                   <span className="font-heading text-base md:text-lg font-semibold text-ink">{s.title}</span>
                   <span className="mt-2 block text-[0.95rem] font-semibold text-gold-ink opacity-70 transition-opacity group-hover:opacity-100">
                     {c.expertise.itemLink}

@@ -141,8 +141,7 @@ export function PageHero({
 }
 
 // ---------- Closing call to action ----------
-export function CtaBand({ title = shared.cta.title, text = shared.cta.text }: { title?: string; text?: string }) {
-  const c = shared.cta;
+export function CtaBand({ title = shared.cta.title, text = shared.cta.text, primary = shared.cta.primary }: { title?: string; text?: string; primary?: { label: string; href: string } }) {
   return (
     <section className="relative overflow-hidden bg-ink text-white">
       <div className="container-x relative py-24 text-center md:py-36">
@@ -150,8 +149,8 @@ export function CtaBand({ title = shared.cta.title, text = shared.cta.text }: { 
           <h2 className="display text-[2.3rem] sm:text-5xl lg:text-[4rem]">{title}</h2>
           <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-mist">{text}</p>
           <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <ButtonLink href={c.primary.href} tone="light">
-              {c.primary.label}
+            <ButtonLink href={primary.href} tone="light">
+              {primary.label}
             </ButtonLink>
           </div>
         </div>

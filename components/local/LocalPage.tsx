@@ -68,9 +68,9 @@ export function LocalPage({ b, t }: { b: LocalBusiness; t: LocalText }) {
                     <h3>{m.name}</h3>
                     <div className="lb-menu">
                       {m.items.map((x, i) => (
-                        <div className="lb-dish" key={x.name + i} data-off={!x.available || undefined}>
+                        <div className="lb-dish" key={x.name + i} data-off={x.soldOut || undefined}>
                           <i role="img" aria-label={foods[x.food]} data-food={x.food} />
-                          <div><b>{x.name}</b>{x.note && <small>{x.note}</small>}{!x.available && <small>{t.unavailable}</small>}</div>
+                          <div><b>{x.name}</b>{x.note && <small>{x.note}</small>}{x.soldOut && <small>{t.unavailable}</small>}</div>
                           <strong>₹{x.price}</strong>
                         </div>
                       ))}

@@ -8,7 +8,7 @@ import { HideOnLocal } from "@/components/local/HideOnLocal";
 import { Logo } from "@/components/Logo";
 import { RevealObserver } from "@/components/RevealObserver";
 import { JsonLd, PreviewBanner } from "@/components/ui";
-import { industries, navigation, services, shared, site, siteUrl } from "@/lib/content";
+import { industries, navigation, services, shared, site, siteUrl, whatsappUrl } from "@/lib/content";
 
 // Fonts are downloaded at build time and served from our own origin.
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -71,10 +71,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HideOnLocal><Header
           nav={nav}
           logo={<Logo />}
-          text={{ cta: h.cta, mobileButtons: h.mobileButtons, openMenu: h.openMenu, closeMenu: h.closeMenu, skip: shared.labels.skipToContent, homeLabel: `${site.name} — ${shared.labels.home.toLowerCase()}` }}
+          text={{ cta: h.cta, mobileButtons: h.mobileButtons, openMenu: h.openMenu, closeMenu: h.closeMenu, skip: shared.labels.skipToContent, homeLabel: `${site.name} — ${shared.labels.home.toLowerCase()}`, hindi: h.hindi, english: h.english }}
         /></HideOnLocal>
         <main id="main">{children}</main>
-        <HideOnLocal><Footer /></HideOnLocal>
+        <HideOnLocal>
+          <Footer />
+        </HideOnLocal>
+        <HideOnLocal also="/contact">
+          {whatsappUrl && (
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="fixed bottom-4 right-4 z-30 flex min-h-12 items-center gap-2.5 rounded-full border-2 border-white bg-[#157347] px-5 font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.3)] lg:hidden">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M4 4h16v12H10l-5 4v-4H4z" /></svg>
+              {h.whatsapp}
+            </a>
+          )}
+        </HideOnLocal>
         <RevealObserver />
       </body>
     </html>

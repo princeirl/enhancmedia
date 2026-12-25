@@ -48,8 +48,7 @@ export default function About() {
           <ul className="mt-16 grid gap-x-10 gap-y-12 md:grid-cols-2">
             {c.difference.items.map((d, i) => (
               <li key={d.title} className="reveal border-t border-line-dark pt-6">
-                <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-gold">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 font-heading text-2xl font-semibold">{d.title}</h3>
+                <h3 className="font-heading text-2xl font-semibold">{d.title}</h3>
                 <p className="mt-3 max-w-lg leading-relaxed text-mist">{d.text}</p>
               </li>
             ))}

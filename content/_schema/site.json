@@ -114,6 +114,13 @@
           "type": "text",
           "nullable": true,
           "help": "Shown in the footer and to search engines."
+        },
+        {
+          "name": "whatsappMessage",
+          "label": "WhatsApp message",
+          "type": "textarea",
+          "nullable": true,
+          "help": "Typed for the visitor when WhatsApp opens. They can change it."
         }
       ],
       "help": "Empty hides a field everywhere on the site."

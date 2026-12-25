@@ -47,6 +47,7 @@ export type Site = Omit<typeof siteData, "legalName" | "brand" | "contact" | "so
     address: string | null;
     hours: string | null;
     city: string | null;
+    whatsappMessage: string | null;
   };
   social: { label: string; url: string }[];
   forms: { endpoint: string; turnstileSiteKey: string | null };
@@ -58,6 +59,11 @@ if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) site.forms.turnstileSiteKey = pr
 
 /** Canonical origin: `url` in content/site.json, or SITE_URL at build time to override it. */
 export const siteUrl = (process.env.SITE_URL || site.url).replace(/\/$/, "");
+
+/** Opens WhatsApp with a first line already typed, or null when no number is set. */
+export const whatsappUrl = site.contact.whatsapp
+  ? `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}${site.contact.whatsappMessage ? `?text=${encodeURIComponent(site.contact.whatsappMessage)}` : ""}`
+  : null;
 
 // ---------- Shared text, navigation, forms, pages ----------
 export type Link = { label: string; href: string };
@@ -81,6 +87,7 @@ import workDetailPage from "@/content/pages/work-detail.json";
 import insightsPage from "@/content/pages/insights.json";
 import articlePage from "@/content/pages/article.json";
 import leadershipPage from "@/content/pages/leadership.json";
+import hindiPage from "@/content/pages/hindi.json";
 import contactPage from "@/content/pages/contact.json";
 import localPage from "@/content/pages/local.json";
 import notFoundPage from "@/content/pages/not-found.json";
@@ -98,6 +105,7 @@ const pages = {
   insights: insightsPage,
   article: articlePage,
   leadership: leadershipPage,
+  hindi: hindiPage,
   contact: contactPage,
   local: localPage,
   "not-found": notFoundPage,
@@ -160,7 +168,7 @@ export const industries = industriesData as Industry[];
 export const getIndustry = (slug: string) => industries.find((s) => s.slug === slug);
 
 // ---------- Local businesses (QR pages) ----------
-export type LocalItem = { name: string; note?: string; price: string; food: string; available: boolean };
+export type LocalItem = { name: string; note?: string; price: string; food: string; soldOut: boolean };
 export type LocalBusiness = {
   slug: string;
   status: Status;

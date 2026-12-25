@@ -10,24 +10,29 @@ export function pageMeta({
   description,
   path,
   type = "website",
+  languages = false,
+  locale = "en_IN",
 }: {
   title?: string | null;
   description: string;
   path: string;
   type?: "website" | "article";
+  /** Set on the home page and its Hindi version, which point to each other. */
+  languages?: boolean;
+  locale?: string;
 }): Metadata {
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
   return {
     title: fullTitle,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages ? { languages: { en: "/", hi: "/hi", "x-default": "/" } } : {}) },
     openGraph: {
       title: fullTitle,
       description,
       url: `${siteUrl}${path}`,
       siteName: site.name,
       type,
-      locale: "en_IN",
+      locale,
       images: [{ url: shareImage, width: 1200, height: 630, alt: site.name }],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [shareImage] },

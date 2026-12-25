@@ -13,10 +13,13 @@ type HeaderText = {
   closeMenu: string;
   skip: string;
   homeLabel: string;
+  hindi: NavChild;
+  english: NavChild;
 };
 
 export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactNode; text: HeaderText }) {
   const pathname = usePathname();
+  const language = pathname === "/hi" ? text.english : text.hindi;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -81,7 +84,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
       >
         {text.skip}
       </a>
-      <div className="container-x flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
+      <div className="container-x flex h-[72px] items-center justify-between gap-2 sm:gap-6 md:h-[84px]">
         <Link href="/" className="shrink-0" aria-label={text.homeLabel}>
           {logo}
         </Link>
@@ -172,7 +175,15 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
+          <Link
+            href={language.href}
+            lang={pathname === "/hi" ? "en" : "hi"}
+            style={{ fontFamily: "system-ui, sans-serif" }}
+            className="flex min-h-11 items-center whitespace-nowrap px-1 text-sm font-semibold sm:px-2 sm:text-base text-ink underline decoration-gold decoration-2 underline-offset-[6px]"
+          >
+            {language.label}
+          </Link>
           <Link
             href={text.cta.href}
             className="group hidden items-center gap-3 whitespace-nowrap bg-ink px-5 py-3 text-[0.95rem] font-semibold text-white transition-colors hover:bg-charcoal sm:inline-flex"

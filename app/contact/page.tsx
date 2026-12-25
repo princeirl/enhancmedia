@@ -1,6 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero, PlaceholderTag } from "@/components/ui";
-import { forms, isPreview, page, services, site } from "@/lib/content";
+import { forms, isPreview, page, site, whatsappUrl } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 const t = page("contact");
@@ -11,7 +11,7 @@ export default function Contact() {
   const c = site.contact;
   const channels = [
     c.phone && { label: t.direct.phone, value: c.phone, href: `tel:${c.phone.replace(/[^+\d]/g, "")}` },
-    c.whatsapp && { label: t.direct.whatsapp, value: c.whatsapp, href: `https://wa.me/${c.whatsapp.replace(/[^\d]/g, "")}`, external: true },
+    c.whatsapp && { label: t.direct.whatsapp, value: c.whatsapp, href: whatsappUrl!, external: true },
     c.email && { label: t.direct.email, value: c.email, href: `mailto:${c.email}` },
   ].filter(Boolean) as { label: string; value: string; href: string; external?: boolean }[];
 
@@ -31,7 +31,7 @@ export default function Contact() {
                 <div className="mb-12 bg-ink p-7 text-white">
                   <h2 className="font-heading text-2xl font-semibold">{t.quick.heading}</h2>
                   <p className="mt-3 leading-relaxed text-mist">{t.quick.text}</p>
-                  <a href={`https://wa.me/${c.whatsapp.replace(/[^\d]/g, "")}`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-gold px-7 py-3 font-semibold text-ink transition-colors hover:bg-white">{t.quick.button}</a>
+                  <a href={whatsappUrl!} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-gold px-7 py-3 font-semibold text-ink transition-colors hover:bg-white">{t.quick.button}</a>
                 </div>
               )}
               <p className="eyebrow text-gold-ink">{t.direct.eyebrow}</p>
@@ -69,11 +69,9 @@ export default function Contact() {
           </aside>
           <div className="lg:col-span-8">
             <ContactForm
-              intent="inquiry"
               text={forms}
               endpoint={site.forms.endpoint}
               turnstileSiteKey={site.forms.turnstileSiteKey}
-              services={services.map((s) => ({ slug: s.slug, title: s.title }))}
             />
           </div>
         </div>

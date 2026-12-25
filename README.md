@@ -103,6 +103,11 @@ through git as usual; push them to `main` (or to `content-draft` to see them on 
 The validation messages of the inquiry form (`lib/contact.ts`) and the Worker's replies stay in
 code: they are shared with the Worker and checked on the server.
 
+## Hindi page
+
+`/hi` is the home page in Hindi. Its text is in `content/pages/hindi.json`; both languages use
+`components/HomeView.tsx`. The other pages are in English only.
+
 ## Local business pages
 
 `/local/<slug>` is the page a client's customers open from a QR code. It shows the business's own
@@ -165,9 +170,7 @@ India (`api.zeptomail.com`, `api.zeptomail.eu`).
 
 ## Consultation booking
 
-There is no scheduling account yet, so `/book-a-consultation` uses the same form in
-"consultation" mode, with a preferred-times field. This is a real, working request, not a fake
-calendar.
+`/book-a-consultation` was removed; it forwards to `/contact`.
 
 To connect a scheduling service:
 

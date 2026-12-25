@@ -98,6 +98,21 @@
           "name": "closeMenu",
           "label": "“Close menu” label (screen readers)",
           "type": "text"
+        },
+        {
+          "name": "hindi",
+          "label": "Link to the Hindi page",
+          "type": "link"
+        },
+        {
+          "name": "english",
+          "label": "Link back to English",
+          "type": "link"
+        },
+        {
+          "name": "whatsapp",
+          "label": "Floating WhatsApp button",
+          "type": "text"
         }
       ]
     },

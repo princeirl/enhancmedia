@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { industries, isPreview, navigation, services, site } from "@/lib/content";
+import { industries, isPreview, navigation, services, site, whatsappUrl } from "@/lib/content";
 import { Logo } from "./Logo";
 import { PlaceholderTag } from "./ui";
 
@@ -10,7 +10,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const hasContact = c.email || c.phone || c.whatsapp;
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-ink pb-20 text-white lg:pb-0">
       <div className="container-x"><div className="grid gap-14 border-b border-line-dark py-20 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-4">
           <Logo tone="light" tagline />
@@ -45,7 +45,7 @@ export function Footer() {
               {c.phone && <li><a className="link-draw" href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}>{c.phone}</a></li>}
               {c.whatsapp && (
                 <li>
-                  <a className="link-draw" href={`https://wa.me/${c.whatsapp.replace(/[^\d]/g, "")}`} rel="noopener noreferrer" target="_blank">
+                  <a className="link-draw" href={whatsappUrl!} rel="noopener noreferrer" target="_blank">
                     {f.whatsappLabel}
                   </a>
                 </li>

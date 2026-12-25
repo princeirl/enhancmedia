@@ -19,17 +19,7 @@
       "fields": [
         {
           "name": "name",
-          "label": "Full name",
-          "type": "text"
-        },
-        {
-          "name": "organization",
-          "label": "Organization",
-          "type": "text"
-        },
-        {
-          "name": "email",
-          "label": "Email",
+          "label": "Name",
           "type": "text"
         },
         {
@@ -38,80 +28,25 @@
           "type": "text"
         },
         {
-          "name": "phoneHint",
-          "label": "Phone hint",
+          "name": "email",
+          "label": "Email",
           "type": "text"
         },
         {
-          "name": "country",
-          "label": "Country",
-          "type": "text"
-        },
-        {
-          "name": "service",
-          "label": "Service",
-          "type": "text"
-        },
-        {
-          "name": "servicePlaceholder",
-          "label": "Service placeholder",
-          "type": "text"
-        },
-        {
-          "name": "serviceNotSure",
-          "label": "“Not sure” option",
-          "type": "text"
-        },
-        {
-          "name": "messageInquiry",
-          "label": "Message (inquiry)",
-          "type": "text"
-        },
-        {
-          "name": "messageConsultation",
-          "label": "Message (consultation)",
+          "name": "message",
+          "label": "Message",
           "type": "text"
         },
         {
           "name": "messageHint",
           "label": "Message hint",
           "type": "text"
-        },
-        {
-          "name": "budget",
-          "label": "Budget",
-          "type": "text"
-        },
-        {
-          "name": "budgetHint",
-          "label": "Budget hint",
-          "type": "text"
-        },
-        {
-          "name": "preferredTimes",
-          "label": "Preferred times",
-          "type": "text"
-        },
-        {
-          "name": "preferredTimesHint",
-          "label": "Preferred times hint",
-          "type": "text"
-        },
-        {
-          "name": "contactMethod",
-          "label": "Contact method",
-          "type": "text"
         }
       ]
     },
     {
-      "name": "consentInquiry",
-      "label": "Consent text (inquiry)",
-      "type": "textarea"
-    },
-    {
-      "name": "consentConsultation",
-      "label": "Consent text (consultation)",
+      "name": "consent",
+      "label": "Consent text",
       "type": "textarea"
     },
     {
@@ -135,13 +70,8 @@
       "type": "textarea"
     },
     {
-      "name": "submitInquiry",
-      "label": "Button (inquiry)",
-      "type": "text"
-    },
-    {
-      "name": "submitConsultation",
-      "label": "Button (consultation)",
+      "name": "submit",
+      "label": "Button",
       "type": "text"
     },
     {
@@ -160,18 +90,8 @@
       "type": "object",
       "fields": [
         {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
-        {
-          "name": "headingInquiry",
-          "label": "Heading (inquiry)",
-          "type": "text"
-        },
-        {
-          "name": "headingConsultation",
-          "label": "Heading (consultation)",
+          "name": "heading",
+          "label": "Heading",
           "type": "text"
         },
         {

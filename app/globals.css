@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Devanagari letters, downloaded only on pages that use them. */
+@font-face { font-family: "Hindi"; font-weight: 400 500; font-display: swap; src: url(/fonts/local/mukta-devanagari-400-normal.woff2) format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Hindi"; font-weight: 600 800; font-display: swap; src: url(/fonts/local/mukta-devanagari-700-normal.woff2) format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+
 /*
   Brand tokens — from the brief (§3). Two additions, for accessibility only:
   - muted (#6A6A6A): secondary text on light backgrounds. The brief's #777777 falls just
@@ -20,8 +24,8 @@
   --color-line: #e2e0da;
   --color-line-dark: #2c2c2c;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Hindi", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), "Hindi", ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -78,6 +82,9 @@
     line-height: 1.02;
     letter-spacing: -0.035em;
   }
+
+  [lang="hi"] .display { line-height: 1.28 !important; letter-spacing: 0; }
+  [lang="hi"] :is(h2, h3):not(.display) { line-height: 1.35 !important; letter-spacing: 0; }
 
   .prose-em { max-width: 68ch; font-size: 1.0625rem; line-height: 1.75; color: var(--color-charcoal); }
   .prose-em h2 { font-size: 1.6rem; font-weight: 600; margin: 2.5rem 0 1rem; line-height: 1.25; }

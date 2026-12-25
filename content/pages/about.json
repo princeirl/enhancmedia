@@ -19,42 +19,42 @@
   },
   "pillars": [
     {
-      "label": "Our vision",
-      "text": "To be the strategic partner that ambitious businesses, individuals and organizations trust to shape how they are seen, understood and remembered."
+      "label": "What we want",
+      "text": "That good businesses and people in our city are known for the work they do."
     },
     {
-      "label": "Our mission",
-      "text": "To combine clear strategy, considered creativity and responsible communication, so our clients build stronger brands, earn credibility and grow with purpose."
+      "label": "How we help",
+      "text": "We choose what will bring the most people to you, do it well and show you the result each month."
     },
     {
-      "label": "Our philosophy",
-      "text": "Understanding comes before action. We listen first, decide what success means, and only then design what will achieve it, measuring honestly along the way."
+      "label": "What we believe",
+      "text": "Listen first. Promise only what we can do. Say so when something is not working."
     }
   ],
   "difference": {
-    "eyebrow": "What makes us different",
-    "heading": "How our approach differs.",
+    "eyebrow": "How we are different",
+    "heading": "What it is like to work with us.",
     "items": [
       {
-        "title": "Strategy before output",
-        "text": "We agree what needs to be achieved before deciding what to make. Every deliverable traces back to an objective."
+        "title": "One goal first",
+        "text": "Before we design or post anything, we agree what it should bring you."
       },
       {
-        "title": "One integrated team",
-        "text": "Branding, communications, digital marketing and web development are planned together, so your presence is coherent across every touchpoint."
+        "title": "One team for everything",
+        "text": "Your website, posts, ads and design are planned by the same people, so nothing pulls in a different direction."
       },
       {
         "title": "Close to our clients",
         "text": "We are based in Prayagraj and happy to visit, see how you work and talk to your staff."
       },
       {
-        "title": "Responsibility as standard",
-        "text": "Accurate claims, lawful methods and respect for privacy are part of how we work, especially in public and political communication."
+        "title": "Honest and lawful",
+        "text": "No fake reviews, no made-up numbers and no messages to people who have not agreed to them."
       }
     ]
   },
   "expertise": {
-    "eyebrow": "Areas of expertise",
+    "eyebrow": "What we do",
     "heading": "Four services, one team.",
     "link": {
       "label": "All services",
@@ -65,7 +65,7 @@
   "founder": {
     "eyebrow": "Founder",
     "person": "prince-yadav",
-    "fallbackBio": "{site} was founded by {name}, who leads the agency as its {role}.",
+    "fallbackBio": "{name} started {site} in 2024. He leads every client’s plan and is the person you will speak to first.",
     "link": {
       "label": "Leadership",
       "href": "/leadership"

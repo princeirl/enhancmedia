@@ -10,12 +10,7 @@ This website is operated by {entity} (“we”, “us”). This policy explains 
 
 ## Information we collect
 
-We collect only the information you choose to give us when you submit an inquiry or consultation request:
-
-- your name, and your business or organization;
-- your email address, phone number and country;
-- the service you are interested in, your project description, approximate budget and preferred times;
-- your preferred contact method.
+We collect only the information you choose to give us when you send the contact form: your name, your phone number, your message and, if you add it, your email address.
 
 When a form is submitted, our systems also process technical information such as your IP address for the limited purposes of preventing spam and abuse.
 
@@ -23,7 +18,7 @@ When a form is submitted, our systems also process technical information such as
 
 We use this information only to:
 
-- respond to your inquiry or arrange a consultation;
+- respond to your inquiry;
 - discuss and, where agreed, provide the services you have asked about;
 - protect this website and its forms from spam and misuse.
 
@@ -47,7 +42,7 @@ We process the information you submit on the basis of your consent, given when y
 
 ## Cookies and analytics
 
-This website does not use advertising or tracking cookies. Fonts and other assets are served from our own website. Our spam protection may use strictly necessary technical data to tell people apart from automated software. If we introduce analytics in future, this policy will be updated first.
+This website does not use advertising or tracking cookies. Fonts and other assets are served from our own website. Our spam protection may use strictly necessary technical data to tell people apart from automated software. We may count visits with Cloudflare Web Analytics, which shows us totals such as page views and countries. It does not use cookies or build a profile of you.
 
 ## Sharing and storage
 

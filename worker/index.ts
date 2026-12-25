@@ -89,7 +89,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
     from: env.CONTACT_FROM,
     fromName: "Enhanc Media Website",
     to: env.CONTACT_TO,
-    replyTo: d.email,
+    ...(d.email ? { replyTo: d.email } : {}),
     subject: subjectFor(d),
     text: bodyFor(d),
   });
@@ -113,28 +113,19 @@ async function verifyTurnstile(token: string, ip: string, secret: string): Promi
 }
 
 // ---------- Email ----------
-function subjectFor(d: ContactInput): string {
-  const kind = d.intent === "consultation" ? "Consultation request" : "New inquiry";
-  return `${kind}: ${d.name}${d.organization ? ` (${d.organization})` : ""} | ${d.service}`;
-}
+const subjectFor = (d: ContactInput) => `New inquiry: ${d.name}, ${d.phone}`;
 
 function bodyFor(d: ContactInput): string {
-  const kind = d.intent === "consultation" ? "Consultation request" : "New inquiry";
   return [
-    `${kind} received through the website. Reply to this email to answer ${d.name} directly.`,
+    "New inquiry received through the website.",
+    d.email ? `Reply to this email to answer ${d.name} directly.` : `${d.name} left no email address. Please call or message ${d.phone}.`,
     "",
-    `Name:               ${d.name}`,
-    `Organization:       ${d.organization || "—"}`,
-    `Email:              ${d.email}`,
-    `Phone:              ${d.phone || "—"}`,
-    `Country:            ${d.country}`,
-    `Service:            ${d.service}`,
-    `Budget:             ${d.budget || "—"}`,
-    `Preferred contact:  ${d.contactMethod}`,
-    ...(d.intent === "consultation" ? [`Preferred times:    ${d.preferredTimes || "—"}`] : []),
-    `Consent given:      yes`,
+    `Name:     ${d.name}`,
+    `Phone:    ${d.phone}`,
+    `Email:    ${d.email || "not given"}`,
+    `Consent:  yes`,
     "",
-    "Message:",
+    "What they need:",
     d.message,
     "",
     `Received: ${new Date().toISOString()}`,

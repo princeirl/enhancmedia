@@ -57,7 +57,16 @@
       }
     ],
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "hindi": {
+      "label": "हिंदी",
+      "href": "/hi"
+    },
+    "english": {
+      "label": "English",
+      "href": "/"
+    },
+    "whatsapp": "WhatsApp"
   },
   "footer": {
     "exploreTitle": "Explore",

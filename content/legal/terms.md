@@ -26,7 +26,7 @@ You agree not to:
 
 ## Inquiries
 
-Submitting an inquiry or consultation request does not create a client relationship or any obligation on either side. We handle the information you submit as described in our [Privacy Policy](/privacy-policy).
+Submitting an inquiry does not create a client relationship or any obligation on either side. We handle the information you submit as described in our [Privacy Policy](/privacy-policy).
 
 ## Links to other websites
 

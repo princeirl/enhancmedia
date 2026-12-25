@@ -23,28 +23,28 @@
             "note": "Adrak, elaichi, mitti ka kulhad",
             "price": "30",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Tandoori chai",
             "note": "Tandoor mein tapa kulhad",
             "price": "50",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Kesar chai",
             "note": "Kesar aur elaichi",
             "price": "60",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Lemon honey tea",
             "note": "Bina doodh",
             "price": "50",
             "food": "veg",
-            "available": true
+            "soldOut": false
           }
         ]
       },
@@ -56,21 +56,21 @@
             "note": "Steel tumbler mein",
             "price": "60",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Cappuccino",
             "note": "Double shot",
             "price": "110",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Cold coffee",
             "note": "Ice cream ke saath",
             "price": "130",
             "food": "veg",
-            "available": true
+            "soldOut": false
           }
         ]
       },
@@ -82,28 +82,28 @@
             "note": "Taza bun, white butter",
             "price": "50",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Paneer pakoda",
             "note": "6 piece, hari chutney",
             "price": "120",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Masala maggi",
             "note": "Matar, pyaaz, cheese",
             "price": "80",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Grilled veg sandwich",
             "note": "Aloo, shimla mirch, cheese",
             "price": "110",
             "food": "veg",
-            "available": true
+            "soldOut": false
           }
         ]
       },
@@ -115,14 +115,14 @@
             "note": "2 piece, garam",
             "price": "60",
             "food": "veg",
-            "available": true
+            "soldOut": false
           },
           {
             "name": "Brownie with ice cream",
             "note": "Chocolate sauce",
             "price": "140",
             "food": "veg",
-            "available": true
+            "soldOut": false
           }
         ]
       }

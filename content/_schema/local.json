@@ -202,8 +202,8 @@
                     ]
                   },
                   {
-                    "name": "available",
-                    "label": "Available today",
+                    "name": "soldOut",
+                    "label": "Sold out today",
                     "type": "boolean"
                   }
                 ]

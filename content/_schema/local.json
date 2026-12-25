@@ -1,0 +1,270 @@
+{
+  "$format": 1,
+  "id": "local",
+  "label": "Local businesses",
+  "group": "Collections",
+  "order": 50,
+  "kind": "list",
+  "file": "content/local.json",
+  "preview": "/local/{slug}",
+  "help": "QR pages for cafes and restaurants. Never put customers' names or numbers here: this website's code is public.",
+  "item": {
+    "label": "Business",
+    "title": "name",
+    "key": "slug",
+    "fields": [
+      {
+        "name": "slug",
+        "label": "Address (slug)",
+        "type": "text",
+        "required": true,
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "help": "Lower-case words joined by hyphens, e.g. chai-junction. Changing it breaks QR codes already printed."
+      },
+      {
+        "name": "status",
+        "label": "Open or closed",
+        "type": "select",
+        "options": [
+          {
+            "value": "draft",
+            "label": "Closed — hidden from the live site"
+          },
+          {
+            "value": "published",
+            "label": "Open — on the live site"
+          }
+        ],
+        "help": "Closed keeps every detail saved. Press Publish after changing it."
+      },
+      {
+        "name": "name",
+        "label": "Business name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "localName",
+        "label": "Name in Hindi",
+        "type": "text",
+        "nullable": true,
+        "help": "Optional. Shown on the sign."
+      },
+      {
+        "name": "tagline",
+        "label": "Headline",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "intro",
+        "label": "Short line below the headline",
+        "type": "textarea"
+      },
+      {
+        "name": "theme",
+        "label": "Colours",
+        "type": "select",
+        "options": [
+          {
+            "value": "station",
+            "label": "Yellow and maroon"
+          },
+          {
+            "value": "forest",
+            "label": "Green and cream"
+          },
+          {
+            "value": "coffee",
+            "label": "Coffee brown"
+          },
+          {
+            "value": "ocean",
+            "label": "Blue"
+          },
+          {
+            "value": "rose",
+            "label": "Pink and plum"
+          },
+          {
+            "value": "ink",
+            "label": "Black and gold"
+          }
+        ]
+      },
+      {
+        "name": "logo",
+        "label": "Logo",
+        "type": "image",
+        "nullable": true
+      },
+      {
+        "name": "cover",
+        "label": "Cover photo",
+        "type": "image",
+        "nullable": true,
+        "help": "Optional. A wide photo. Without one, a drawing with the business name is shown."
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "textarea",
+        "nullable": true
+      },
+      {
+        "name": "hours",
+        "label": "Opening hours",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "text",
+        "nullable": true,
+        "help": "With +91."
+      },
+      {
+        "name": "whatsapp",
+        "label": "WhatsApp number",
+        "type": "text",
+        "nullable": true,
+        "help": "With +91."
+      },
+      {
+        "name": "mapUrl",
+        "label": "Google Maps link",
+        "type": "url",
+        "nullable": true
+      },
+      {
+        "name": "menu",
+        "label": "Menu",
+        "type": "list",
+        "itemTitle": "name",
+        "of": {
+          "name": "category",
+          "label": "Category",
+          "type": "object",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Category name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "items",
+              "label": "Items",
+              "type": "list",
+              "itemTitle": "name",
+              "of": {
+                "name": "item",
+                "label": "Item",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "name",
+                    "label": "Item name",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "note",
+                    "label": "Short description",
+                    "type": "text",
+                    "optional": true
+                  },
+                  {
+                    "name": "price",
+                    "label": "Price in rupees",
+                    "type": "text",
+                    "required": true,
+                    "help": "Only the number, e.g. 120, or 80 / 140 for half and full."
+                  },
+                  {
+                    "name": "food",
+                    "label": "Type",
+                    "type": "select",
+                    "options": [
+                      {
+                        "value": "veg",
+                        "label": "Veg"
+                      },
+                      {
+                        "value": "egg",
+                        "label": "Contains egg"
+                      },
+                      {
+                        "value": "nonveg",
+                        "label": "Non-veg"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "available",
+                    "label": "Available today",
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "menuNote",
+        "label": "Note below the menu",
+        "type": "textarea",
+        "nullable": true
+      },
+      {
+        "name": "offer",
+        "label": "Birthday Club",
+        "type": "object",
+        "fields": [
+          {
+            "name": "title",
+            "label": "Button text",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "points",
+            "label": "Benefits",
+            "type": "list",
+            "of": {
+              "name": "p",
+              "label": "Benefit",
+              "type": "text"
+            }
+          },
+          {
+            "name": "formUrl",
+            "label": "Google Form link",
+            "type": "url",
+            "nullable": true,
+            "help": "This business's own Google Form. Without it, the Birthday Club is hidden."
+          }
+        ]
+      },
+      {
+        "name": "showClub",
+        "label": "Show the Food Club link",
+        "type": "boolean",
+        "help": "Only with the owner's written permission. Appears once the club link is set in Pages → Local business page."
+      },
+      {
+        "name": "showInGoogle",
+        "label": "Show in Google search",
+        "type": "boolean"
+      },
+      {
+        "name": "demo",
+        "label": "Demo page",
+        "type": "boolean",
+        "help": "Shows the sample form and owner view. Keep off for real businesses."
+      }
+    ]
+  }
+}

@@ -93,6 +93,7 @@ Normally in the admin panel. The files themselves, for reference:
 | Privacy Policy, Terms (Markdown; `## ` starts a numbered section) | `content/legal/*.md` |
 | Services, industries, leadership, case studies | `content/services.json`, `industries.json`, `team.json`, `work.json` |
 | Insights articles (Markdown with front matter) | `content/insights/<slug>.md` |
+| Local businesses (QR pages at `/local/<slug>`, QR card at `/local/<slug>/qr`), their shared labels | `content/local.json`, `content/pages/local.json` |
 | Images added in the admin | `public/uploads/YYYY/MM/` |
 
 Adding a service, industry, project or article means adding an entry or file. Navigation,
@@ -101,6 +102,14 @@ through git as usual; push them to `main` (or to `content-draft` to see them on 
 
 The validation messages of the inquiry form (`lib/contact.ts`) and the Worker's replies stay in
 code: they are shared with the Worker and checked on the server.
+
+## Local business pages
+
+`/local/<slug>` is the page a client's customers open from a QR code. It shows the business's own
+name and colours, without this website's header and footer (`components/local/`, `app/local/local.css`).
+Details come from `content/local.json`. A `draft` business is closed: it is left out of the live build.
+Customers join a club through that business's own Google Form. **Never commit customer details:
+this repository is public.** The sample form and owner view appear only where `demo` is on.
 
 ## Brand
 

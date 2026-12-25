@@ -138,6 +138,13 @@
         },
         "optional": true,
         "help": "Optional. Shown as “Our commitments”."
+      },
+      {
+        "name": "demo",
+        "label": "Demo button",
+        "type": "link",
+        "optional": true,
+        "help": "Optional. An extra button at the top of the page."
       }
     ]
   }

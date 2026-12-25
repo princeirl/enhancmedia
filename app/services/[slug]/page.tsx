@@ -53,7 +53,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <PageHero eyebrow={fill(c.eyebrow, { number: String(index + 1).padStart(2, "0"), title: s.title })} title={s.headline} lead={s.intro} art={index}>
         <div className="flex flex-col gap-4 sm:flex-row">
           <ButtonLink href={c.primary.href}>{c.primary.label}</ButtonLink>
-          <ButtonLink href={c.secondary.href} variant="outline">{c.secondary.label}</ButtonLink>
+          {s.demo ? (
+            <ButtonLink href={s.demo.href} variant="outline">{s.demo.label}</ButtonLink>
+          ) : (
+            <ButtonLink href={c.secondary.href} variant="outline">{c.secondary.label}</ButtonLink>
+          )}
         </div>
       </PageHero>
 

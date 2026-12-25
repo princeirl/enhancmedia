@@ -39,20 +39,6 @@
         "children": []
       },
       {
-        "label": "Our Work",
-        "href": "/work",
-        "auto": null,
-        "allLabel": null,
-        "children": []
-      },
-      {
-        "label": "Insights",
-        "href": "/insights",
-        "auto": null,
-        "allLabel": null,
-        "children": []
-      },
-      {
         "label": "Contact",
         "href": "/contact",
         "auto": null,
@@ -95,14 +81,6 @@
       {
         "label": "Industries",
         "href": "/industries"
-      },
-      {
-        "label": "Our Work",
-        "href": "/work"
-      },
-      {
-        "label": "Insights",
-        "href": "/insights"
       },
       {
         "label": "Contact",

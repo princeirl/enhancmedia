@@ -1,0 +1,456 @@
+{
+  "$format": 1,
+  "id": "page-local",
+  "label": "Local business page",
+  "group": "Pages",
+  "order": 85,
+  "kind": "object",
+  "file": "content/pages/local.json",
+  "preview": "/local/chai-junction",
+  "help": "Labels shared by every local business page. Each business's own details are under Local businesses.",
+  "fields": [
+    {
+      "name": "menuHeading",
+      "label": "Menu heading",
+      "type": "text"
+    },
+    {
+      "name": "allCategories",
+      "label": "All categories",
+      "type": "text"
+    },
+    {
+      "name": "unavailable",
+      "label": "Unavailable",
+      "type": "text"
+    },
+    {
+      "name": "vegLabel",
+      "label": "Veg label",
+      "type": "text"
+    },
+    {
+      "name": "eggLabel",
+      "label": "Egg label",
+      "type": "text"
+    },
+    {
+      "name": "nonvegLabel",
+      "label": "Nonveg label",
+      "type": "text"
+    },
+    {
+      "name": "clubHeading",
+      "label": "Club heading",
+      "type": "text"
+    },
+    {
+      "name": "joinButton",
+      "label": "Join button",
+      "type": "text"
+    },
+    {
+      "name": "joinNote",
+      "label": "Join note",
+      "type": "textarea"
+    },
+    {
+      "name": "visitHeading",
+      "label": "Visit heading",
+      "type": "text"
+    },
+    {
+      "name": "addressLabel",
+      "label": "Address label",
+      "type": "text"
+    },
+    {
+      "name": "hoursLabel",
+      "label": "Hours label",
+      "type": "text"
+    },
+    {
+      "name": "callButton",
+      "label": "Call button",
+      "type": "text"
+    },
+    {
+      "name": "whatsappButton",
+      "label": "Whatsapp button",
+      "type": "text"
+    },
+    {
+      "name": "mapButton",
+      "label": "Map button",
+      "type": "text"
+    },
+    {
+      "name": "poweredBy",
+      "label": "Powered by",
+      "type": "text"
+    },
+    {
+      "name": "privacyLabel",
+      "label": "Privacy label",
+      "type": "text"
+    },
+    {
+      "name": "foodClub",
+      "label": "Food club",
+      "type": "object",
+      "fields": [
+        {
+          "name": "label",
+          "label": "Label",
+          "type": "text"
+        },
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+        },
+        {
+          "name": "url",
+          "label": "Url",
+          "type": "url",
+          "nullable": true,
+          "help": "Empty hides the Food Club everywhere."
+        }
+      ]
+    },
+    {
+      "name": "qr",
+      "label": "Qr",
+      "type": "object",
+      "fields": [
+        {
+          "name": "scan",
+          "label": "Scan",
+          "type": "text"
+        },
+        {
+          "name": "offer",
+          "label": "Offer",
+          "type": "text"
+        },
+        {
+          "name": "print",
+          "label": "Print",
+          "type": "text"
+        },
+        {
+          "name": "download",
+          "label": "Download",
+          "type": "text"
+        },
+        {
+          "name": "help",
+          "label": "Help",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "name": "demo",
+      "label": "Demo",
+      "type": "object",
+      "fields": [
+        {
+          "name": "bar",
+          "label": "Bar",
+          "type": "text"
+        },
+        {
+          "name": "customerTab",
+          "label": "Customer tab",
+          "type": "text"
+        },
+        {
+          "name": "ownerTab",
+          "label": "Owner tab",
+          "type": "text"
+        },
+        {
+          "name": "nameLabel",
+          "label": "Name label",
+          "type": "text"
+        },
+        {
+          "name": "phoneLabel",
+          "label": "Phone label",
+          "type": "text"
+        },
+        {
+          "name": "phoneHint",
+          "label": "Phone hint",
+          "type": "text"
+        },
+        {
+          "name": "birthdayLabel",
+          "label": "Birthday label",
+          "type": "text"
+        },
+        {
+          "name": "dayLabel",
+          "label": "Day label",
+          "type": "text"
+        },
+        {
+          "name": "monthLabel",
+          "label": "Month label",
+          "type": "text"
+        },
+        {
+          "name": "consent",
+          "label": "Consent",
+          "type": "textarea",
+          "help": "Placeholders: {business}"
+        },
+        {
+          "name": "formNote",
+          "label": "Form note",
+          "type": "text"
+        },
+        {
+          "name": "errName",
+          "label": "Err name",
+          "type": "text"
+        },
+        {
+          "name": "errPhone",
+          "label": "Err phone",
+          "type": "text"
+        },
+        {
+          "name": "errBirthday",
+          "label": "Err birthday",
+          "type": "text"
+        },
+        {
+          "name": "errConsent",
+          "label": "Err consent",
+          "type": "text"
+        },
+        {
+          "name": "errRepeat",
+          "label": "Err repeat",
+          "type": "text"
+        },
+        {
+          "name": "joined",
+          "label": "Joined",
+          "type": "text",
+          "help": "Placeholders: {name}"
+        },
+        {
+          "name": "codeNote",
+          "label": "Code note",
+          "type": "text"
+        },
+        {
+          "name": "seeOwner",
+          "label": "See owner",
+          "type": "text"
+        },
+        {
+          "name": "another",
+          "label": "Another",
+          "type": "text"
+        },
+        {
+          "name": "ownerHeading",
+          "label": "Owner heading",
+          "type": "text"
+        },
+        {
+          "name": "figMembers",
+          "label": "Fig members",
+          "type": "text"
+        },
+        {
+          "name": "figPending",
+          "label": "Fig pending",
+          "type": "text"
+        },
+        {
+          "name": "figUsed",
+          "label": "Fig used",
+          "type": "text"
+        },
+        {
+          "name": "figSales",
+          "label": "Fig sales",
+          "type": "text"
+        },
+        {
+          "name": "messagesHeading",
+          "label": "Messages heading",
+          "type": "text"
+        },
+        {
+          "name": "messagesNote",
+          "label": "Messages note",
+          "type": "textarea"
+        },
+        {
+          "name": "whyNew",
+          "label": "Why new",
+          "type": "text",
+          "help": "Placeholders: {date}"
+        },
+        {
+          "name": "whySoon",
+          "label": "Why soon",
+          "type": "text",
+          "help": "Placeholders: {days}"
+        },
+        {
+          "name": "whyToday",
+          "label": "Why today",
+          "type": "text"
+        },
+        {
+          "name": "whyAway",
+          "label": "Why away",
+          "type": "text",
+          "help": "Placeholders: {days}"
+        },
+        {
+          "name": "msgSoon",
+          "label": "Msg soon",
+          "type": "textarea",
+          "help": "Placeholders: {name} {date} {business} {code}"
+        },
+        {
+          "name": "msgToday",
+          "label": "Msg today",
+          "type": "textarea",
+          "help": "Placeholders: {name} {business} {code}"
+        },
+        {
+          "name": "msgAway",
+          "label": "Msg away",
+          "type": "textarea",
+          "help": "Placeholders: {name} {code}"
+        },
+        {
+          "name": "openWhatsapp",
+          "label": "Open whatsapp",
+          "type": "text"
+        },
+        {
+          "name": "copy",
+          "label": "Copy",
+          "type": "text"
+        },
+        {
+          "name": "copied",
+          "label": "Copied",
+          "type": "text"
+        },
+        {
+          "name": "copyFailed",
+          "label": "Copy failed",
+          "type": "text"
+        },
+        {
+          "name": "sent",
+          "label": "Sent",
+          "type": "text"
+        },
+        {
+          "name": "notSent",
+          "label": "Not sent",
+          "type": "text"
+        },
+        {
+          "name": "redeemHeading",
+          "label": "Redeem heading",
+          "type": "text"
+        },
+        {
+          "name": "codeLabel",
+          "label": "Code label",
+          "type": "text"
+        },
+        {
+          "name": "billLabel",
+          "label": "Bill label",
+          "type": "text"
+        },
+        {
+          "name": "redeemButton",
+          "label": "Redeem button",
+          "type": "text"
+        },
+        {
+          "name": "redeemHint",
+          "label": "Redeem hint",
+          "type": "text"
+        },
+        {
+          "name": "badCode",
+          "label": "Bad code",
+          "type": "text"
+        },
+        {
+          "name": "usedCode",
+          "label": "Used code",
+          "type": "text"
+        },
+        {
+          "name": "badBill",
+          "label": "Bad bill",
+          "type": "text"
+        },
+        {
+          "name": "redeemed",
+          "label": "Redeemed",
+          "type": "text",
+          "help": "Placeholders: {name} {bill}"
+        },
+        {
+          "name": "listHeading",
+          "label": "List heading",
+          "type": "text"
+        },
+        {
+          "name": "colName",
+          "label": "Col name",
+          "type": "text"
+        },
+        {
+          "name": "colPhone",
+          "label": "Col phone",
+          "type": "text"
+        },
+        {
+          "name": "colBirthday",
+          "label": "Col birthday",
+          "type": "text"
+        },
+        {
+          "name": "colVisit",
+          "label": "Col visit",
+          "type": "text"
+        },
+        {
+          "name": "colCode",
+          "label": "Col code",
+          "type": "text"
+        },
+        {
+          "name": "visitToday",
+          "label": "Visit today",
+          "type": "text"
+        },
+        {
+          "name": "visitAgo",
+          "label": "Visit ago",
+          "type": "text",
+          "help": "Placeholders: {days}"
+        }
+      ]
+    }
+  ]
+}

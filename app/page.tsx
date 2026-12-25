@@ -120,7 +120,7 @@ export default function Home() {
             <SectionHeading tone="light" eyebrow={h.audiences.eyebrow} index="03" title={h.audiences.heading} className="lg:col-span-7" />
             <p className="reveal self-end text-lg leading-relaxed text-mist lg:col-span-4 lg:col-start-9">{h.audiences.text}</p>
           </div>
-          <ul className="mt-16 grid border-l border-t border-line-dark sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-16 grid border-l border-t border-line-dark sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind, i) => (
               <li key={ind.slug} className="reveal border-b border-r border-line-dark" style={{ ["--reveal-delay" as string]: `${(i % 4) * 70}ms` }}>
                 <Link href={`/industries/${ind.slug}`} className="group flex h-full flex-col p-7 transition-colors duration-500 hover:bg-white/[0.04] md:p-8">

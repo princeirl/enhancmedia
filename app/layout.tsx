@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { HideOnLocal } from "@/components/local/HideOnLocal";
 import { Logo } from "@/components/Logo";
 import { RevealObserver } from "@/components/RevealObserver";
 import { JsonLd, PreviewBanner } from "@/components/ui";
@@ -66,13 +67,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <PreviewBanner />
-        <Header
+        <HideOnLocal><Header
           nav={nav}
           logo={<Logo />}
           text={{ cta: h.cta, mobileButtons: h.mobileButtons, openMenu: h.openMenu, closeMenu: h.closeMenu, skip: shared.labels.skipToContent, homeLabel: `${site.name} — ${shared.labels.home.toLowerCase()}` }}
-        />
+        /></HideOnLocal>
         <main id="main">{children}</main>
-        <Footer />
+        <HideOnLocal><Footer /></HideOnLocal>
         <RevealObserver />
       </body>
     </html>

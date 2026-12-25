@@ -11,11 +11,25 @@
       "Choosing where to spend limited marketing time and budget.",
       "Building systems that will still work as the company grows."
     ],
-    "services": ["branding-identity", "web-development", "digital-marketing", "growth-solutions"],
+    "services": [
+      "branding-identity",
+      "web-development",
+      "digital-marketing",
+      "growth-solutions"
+    ],
     "solutions": [
-      { "title": "A foundation that scales", "text": "Positioning, identity and a website built to grow with the company rather than be replaced by it." },
-      { "title": "Focused acquisition", "text": "A small number of well-chosen channels, run properly, instead of a presence everywhere." },
-      { "title": "Measured progress", "text": "Simple, honest reporting tied to enquiries and revenue, not vanity metrics." }
+      {
+        "title": "A foundation that scales",
+        "text": "Positioning, identity and a website built to grow with the company rather than be replaced by it."
+      },
+      {
+        "title": "Focused acquisition",
+        "text": "A small number of well-chosen channels, run properly, instead of a presence everywhere."
+      },
+      {
+        "title": "Measured progress",
+        "text": "Simple, honest reporting tied to enquiries and revenue, not vanity metrics."
+      }
     ],
     "approach": "We work in proportion to your stage. Early on that usually means a strong core identity, a website that converts and one or two marketing channels done well, with the plan expanding as the business does."
   },
@@ -31,11 +45,25 @@
       "Communicating change, such as growth, restructuring or new direction, clearly.",
       "Meeting governance, approval and compliance requirements in all communication."
     ],
-    "services": ["branding-identity", "pr-strategic-communications", "digital-marketing", "web-development"],
+    "services": [
+      "branding-identity",
+      "pr-strategic-communications",
+      "digital-marketing",
+      "web-development"
+    ],
     "solutions": [
-      { "title": "Brand governance", "text": "Guidelines, templates and creative direction that keep large teams aligned." },
-      { "title": "Corporate communications", "text": "Announcements, media relations and stakeholder messaging handled with care." },
-      { "title": "Digital modernization", "text": "Corporate websites and digital channels brought up to current standards." }
+      {
+        "title": "Brand governance",
+        "text": "Guidelines, templates and creative direction that keep large teams aligned."
+      },
+      {
+        "title": "Corporate communications",
+        "text": "Announcements, media relations and stakeholder messaging handled with care."
+      },
+      {
+        "title": "Digital modernization",
+        "text": "Corporate websites and digital channels brought up to current standards."
+      }
     ],
     "approach": "We fit into your approval processes rather than working around them. Work is planned with the relevant stakeholders, documented clearly and delivered to the standard an established organization expects."
   },
@@ -51,11 +79,25 @@
       "Presenting professionally to potential brand partners.",
       "Building a presence that does not depend on a single platform."
     ],
-    "services": ["personal-branding", "digital-marketing", "branding-identity", "web-development"],
+    "services": [
+      "personal-branding",
+      "digital-marketing",
+      "branding-identity",
+      "web-development"
+    ],
     "solutions": [
-      { "title": "Creator positioning", "text": "A clear niche, voice and visual identity that audiences and brands recognize." },
-      { "title": "Content systems", "text": "Planning and production support that keeps output consistent and sustainable." },
-      { "title": "An owned presence", "text": "A personal website and channels you control, alongside the platforms you use." }
+      {
+        "title": "Creator positioning",
+        "text": "A clear niche, voice and visual identity that audiences and brands recognize."
+      },
+      {
+        "title": "Content systems",
+        "text": "Planning and production support that keeps output consistent and sustainable."
+      },
+      {
+        "title": "An owned presence",
+        "text": "A personal website and channels you control, alongside the platforms you use."
+      }
     ],
     "approach": "We protect what makes your content yours. Our role is to sharpen positioning, add structure and professional presentation, and support the parts of the work that take time away from creating."
   },
@@ -71,11 +113,24 @@
       "Balancing public visibility with personal privacy.",
       "Coordinating communication across managers, publicists and partners."
     ],
-    "services": ["personal-branding", "pr-strategic-communications", "digital-marketing"],
+    "services": [
+      "personal-branding",
+      "pr-strategic-communications",
+      "digital-marketing"
+    ],
     "solutions": [
-      { "title": "Image strategy", "text": "A clear sense of how you want to be seen, applied consistently everywhere." },
-      { "title": "Media and reputation", "text": "Media relations, statements and reputation monitoring handled with care." },
-      { "title": "Digital presence", "text": "Social channels and digital assets managed to your standards and approvals." }
+      {
+        "title": "Image strategy",
+        "text": "A clear sense of how you want to be seen, applied consistently everywhere."
+      },
+      {
+        "title": "Media and reputation",
+        "text": "Media relations, statements and reputation monitoring handled with care."
+      },
+      {
+        "title": "Digital presence",
+        "text": "Social channels and digital assets managed to your standards and approvals."
+      }
     ],
     "approach": "Discretion is the starting point. Information is shared on a need-to-know basis, access to accounts stays under your control, and nothing is published without your approval."
   },
@@ -91,11 +146,25 @@
       "Maintaining a consistent presence between elections.",
       "Complying with election law, codes of conduct and platform policies."
     ],
-    "services": ["political-marketing-communications", "pr-strategic-communications", "digital-marketing", "branding-identity"],
+    "services": [
+      "political-marketing-communications",
+      "pr-strategic-communications",
+      "digital-marketing",
+      "branding-identity"
+    ],
     "solutions": [
-      { "title": "Communication strategy", "text": "Messaging and channel plans aligned with objectives and the electoral calendar." },
-      { "title": "Campaign identity", "text": "A consistent visual and verbal identity for leaders, campaigns and organizations." },
-      { "title": "Compliant outreach", "text": "Digital and media outreach reviewed against applicable law and policy." }
+      {
+        "title": "Communication strategy",
+        "text": "Messaging and channel plans aligned with objectives and the electoral calendar."
+      },
+      {
+        "title": "Campaign identity",
+        "text": "A consistent visual and verbal identity for leaders, campaigns and organizations."
+      },
+      {
+        "title": "Compliant outreach",
+        "text": "Digital and media outreach reviewed against applicable law and policy."
+      }
     ],
     "approach": "We work only with accurate information and lawful methods. Compliance review is part of every plan, and we do not create misinformation, fabricated endorsements or manipulative targeting."
   },
@@ -111,11 +180,25 @@
       "Communicating consistently across departments and campuses.",
       "Engaging prospective students on the channels they actually use."
     ],
-    "services": ["branding-identity", "web-development", "digital-marketing", "pr-strategic-communications"],
+    "services": [
+      "branding-identity",
+      "web-development",
+      "digital-marketing",
+      "pr-strategic-communications"
+    ],
     "solutions": [
-      { "title": "Institutional identity", "text": "A brand that reflects the institution's character and values, applied consistently." },
-      { "title": "Admissions communication", "text": "Websites and campaigns that help prospective students and families find what they need." },
-      { "title": "Community engagement", "text": "Content that keeps students, alumni and partners connected to the institution." }
+      {
+        "title": "Institutional identity",
+        "text": "A brand that reflects the institution's character and values, applied consistently."
+      },
+      {
+        "title": "Admissions communication",
+        "text": "Websites and campaigns that help prospective students and families find what they need."
+      },
+      {
+        "title": "Community engagement",
+        "text": "Content that keeps students, alumni and partners connected to the institution."
+      }
     ],
     "approach": "We put the prospective student's questions first. Clear information, honest presentation and an easy path to enquiry or application matter more than slogans."
   },
@@ -131,12 +214,60 @@
       "Telling stories of impact responsibly and with consent.",
       "Achieving results with limited budgets and teams."
     ],
-    "services": ["branding-identity", "digital-marketing", "pr-strategic-communications", "web-development"],
+    "services": [
+      "branding-identity",
+      "digital-marketing",
+      "pr-strategic-communications",
+      "web-development"
+    ],
     "solutions": [
-      { "title": "Mission clarity", "text": "A clear, compelling expression of what the organization does and why it matters." },
-      { "title": "Supporter engagement", "text": "Campaigns and content that build lasting relationships with supporters." },
-      { "title": "Transparent reporting", "text": "Websites and materials that present work and impact honestly." }
+      {
+        "title": "Mission clarity",
+        "text": "A clear, compelling expression of what the organization does and why it matters."
+      },
+      {
+        "title": "Supporter engagement",
+        "text": "Campaigns and content that build lasting relationships with supporters."
+      },
+      {
+        "title": "Transparent reporting",
+        "text": "Websites and materials that present work and impact honestly."
+      }
     ],
     "approach": "We respect the communities an organization serves. Stories are told with consent and dignity, claims are accurate, and plans are shaped to the resources available."
+  },
+  {
+    "slug": "local-businesses",
+    "title": "Local Businesses",
+    "short": "For cafes, restaurants, schools, coaching institutes, hospitals, clinics, salons, gyms and shops that depend on people nearby.",
+    "headline": "Be easy to find, and worth coming back to.",
+    "understanding": "A local business lives on repeat visits, referrals and enquiries from its own area. Owners are usually busy running the place, so marketing has to be simple, useful to staff and clearly connected to people walking through the door.",
+    "challenges": [
+      "Bringing first-time customers back for a second visit.",
+      "Following up every admission, appointment or booking enquiry.",
+      "Collecting customer details properly, with permission.",
+      "Knowing which offers and activities actually bring people in."
+    ],
+    "services": [
+      "local-business-growth",
+      "digital-marketing",
+      "branding-identity",
+      "web-development"
+    ],
+    "solutions": [
+      {
+        "title": "Food and hospitality",
+        "text": "QR menus, birthday clubs and comeback offers for cafes and restaurants."
+      },
+      {
+        "title": "Education",
+        "text": "Admission and demo-class enquiry follow-up for schools and coaching institutes."
+      },
+      {
+        "title": "Health, beauty and fitness",
+        "text": "Clear information, appointment requests and reminders for hospitals, clinics, salons and gyms."
+      }
+    ],
+    "approach": "We start with one goal and one simple system, set it up on site with your staff and review the figures with you each month. Once it works, we add to it."
   }
 ]

@@ -8,6 +8,7 @@ import servicesData from "@/content/services.json";
 import industriesData from "@/content/industries.json";
 import teamData from "@/content/team.json";
 import workData from "@/content/work.json";
+import localData from "@/content/local.json";
 import sharedData from "@/content/shared.json";
 import navigationData from "@/content/navigation.json";
 import formsData from "@/content/forms.json";
@@ -81,6 +82,7 @@ import articlePage from "@/content/pages/article.json";
 import leadershipPage from "@/content/pages/leadership.json";
 import contactPage from "@/content/pages/contact.json";
 import bookPage from "@/content/pages/book-a-consultation.json";
+import localPage from "@/content/pages/local.json";
 import notFoundPage from "@/content/pages/not-found.json";
 
 /** Every page's own text, one file per page in `content/pages/`. */
@@ -98,6 +100,7 @@ const pages = {
   leadership: leadershipPage,
   contact: contactPage,
   "book-a-consultation": bookPage,
+  local: localPage,
   "not-found": notFoundPage,
 };
 export const page = <K extends keyof typeof pages>(name: K): (typeof pages)[K] => pages[name];
@@ -137,6 +140,7 @@ export type Service = {
   process: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
   commitments?: string[];
+  demo?: Link;
 };
 export const services = servicesData as Service[];
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
@@ -155,6 +159,34 @@ export type Industry = {
 };
 export const industries = industriesData as Industry[];
 export const getIndustry = (slug: string) => industries.find((s) => s.slug === slug);
+
+// ---------- Local businesses (QR pages) ----------
+export type LocalItem = { name: string; note?: string; price: string; food: string; available: boolean };
+export type LocalBusiness = {
+  slug: string;
+  status: Status;
+  name: string;
+  localName: string | null;
+  tagline: string;
+  intro: string;
+  theme: string;
+  logo: string | null;
+  cover: string | null;
+  address: string | null;
+  hours: string | null;
+  phone: string | null;
+  whatsapp: string | null;
+  mapUrl: string | null;
+  menu: { name: string; items: LocalItem[] }[];
+  menuNote: string | null;
+  offer: { title: string; points: string[]; formUrl: string | null };
+  showClub: boolean;
+  showInGoogle: boolean;
+  demo: boolean;
+};
+export type LocalText = typeof localPage;
+export const localBusinesses = () => visible(localData as LocalBusiness[]);
+export const getLocalBusiness = (slug: string) => localBusinesses().find((b) => b.slug === slug);
 
 // ---------- Team ----------
 export type Person = {

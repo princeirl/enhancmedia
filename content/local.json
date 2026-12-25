@@ -1,0 +1,144 @@
+[
+  {
+    "slug": "chai-junction",
+    "status": "published",
+    "name": "Chai Junction",
+    "localName": "चाय जंक्शन",
+    "tagline": "Agla stop, garam chai",
+    "intro": "Menu dekhiye aur order counter par dijiye.",
+    "theme": "station",
+    "logo": null,
+    "cover": null,
+    "address": null,
+    "hours": null,
+    "phone": null,
+    "whatsapp": null,
+    "mapUrl": null,
+    "menu": [
+      {
+        "name": "Chai",
+        "items": [
+          {
+            "name": "Kulhad masala chai",
+            "note": "Adrak, elaichi, mitti ka kulhad",
+            "price": "30",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Tandoori chai",
+            "note": "Tandoor mein tapa kulhad",
+            "price": "50",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Kesar chai",
+            "note": "Kesar aur elaichi",
+            "price": "60",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Lemon honey tea",
+            "note": "Bina doodh",
+            "price": "50",
+            "food": "veg",
+            "available": true
+          }
+        ]
+      },
+      {
+        "name": "Coffee",
+        "items": [
+          {
+            "name": "Filter coffee",
+            "note": "Steel tumbler mein",
+            "price": "60",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Cappuccino",
+            "note": "Double shot",
+            "price": "110",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Cold coffee",
+            "note": "Ice cream ke saath",
+            "price": "130",
+            "food": "veg",
+            "available": true
+          }
+        ]
+      },
+      {
+        "name": "Snacks",
+        "items": [
+          {
+            "name": "Bun maska",
+            "note": "Taza bun, white butter",
+            "price": "50",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Paneer pakoda",
+            "note": "6 piece, hari chutney",
+            "price": "120",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Masala maggi",
+            "note": "Matar, pyaaz, cheese",
+            "price": "80",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Grilled veg sandwich",
+            "note": "Aloo, shimla mirch, cheese",
+            "price": "110",
+            "food": "veg",
+            "available": true
+          }
+        ]
+      },
+      {
+        "name": "Dessert",
+        "items": [
+          {
+            "name": "Gulab jamun",
+            "note": "2 piece, garam",
+            "price": "60",
+            "food": "veg",
+            "available": true
+          },
+          {
+            "name": "Brownie with ice cream",
+            "note": "Chocolate sauce",
+            "price": "140",
+            "food": "veg",
+            "available": true
+          }
+        ]
+      }
+    ],
+    "menuNote": "Sab items veg hain. Rates namune ke liye hain.",
+    "offer": {
+      "title": "Birthday par free dessert",
+      "points": [
+        "Birthday par dessert hamari taraf se",
+        "5 din pehle WhatsApp par yaad dilayenge",
+        "Join karna free hai, STOP likhkar kabhi bhi band karein"
+      ],
+      "formUrl": null
+    },
+    "showClub": false,
+    "showInGoogle": false,
+    "demo": true
+  }
+]

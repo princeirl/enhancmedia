@@ -101,7 +101,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
                     <div className="flex items-center">
                       <Link
                         href={item.href}
-                        className={`eyebrow px-2.5 py-3 transition-colors hover:text-ink xl:px-3 ${
+                        className={`eyebrow whitespace-nowrap px-2.5 py-3 transition-colors hover:text-ink xl:px-3 ${
                           isSectionActive(item) ? "text-ink" : "text-muted"
                         }`}
                         aria-current={isActive(item.href) ? "page" : undefined}
@@ -159,7 +159,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
                 ) : (
                   <Link
                     href={item.href}
-                    className={`eyebrow block px-2.5 py-3 transition-colors hover:text-ink xl:px-3 ${
+                    className={`eyebrow block whitespace-nowrap px-2.5 py-3 transition-colors hover:text-ink xl:px-3 ${
                       isActive(item.href) ? "text-ink" : "text-muted"
                     }`}
                     aria-current={isActive(item.href) ? "page" : undefined}
@@ -175,7 +175,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
         <div className="flex items-center gap-3">
           <Link
             href={text.cta.href}
-            className="group hidden items-center gap-3 bg-ink px-5 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-charcoal sm:inline-flex"
+            className="group hidden items-center gap-3 whitespace-nowrap bg-ink px-5 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-charcoal sm:inline-flex"
           >
             {text.cta.label}
             <span className="h-px w-5 bg-gold transition-all duration-500 group-hover:w-8" aria-hidden />

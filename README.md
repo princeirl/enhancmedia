@@ -185,7 +185,7 @@ Settings → Build). No deploy credentials or variables live in GitHub.
 | Production branch | `main` |
 | Build command | `npm run build:ci` |
 | Deploy command | `npm run deploy:ci` |
-| Non-production branch deploy command | `npm run deploy:ci` (not Cloudflare's default `npx wrangler preview` or `npx wrangler versions upload`) |
+| Non-production branch deploy command | `npm run deploy:ci` (runs `wrangler preview`; `wrangler versions upload` is refused in branch builds) |
 | Builds for non-production branches | on (the admin's `content-draft`) |
 
 - A push to `main` (a Publish from the admin, or a code change) builds and deploys the live site.

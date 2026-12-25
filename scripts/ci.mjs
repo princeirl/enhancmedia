@@ -1,6 +1,6 @@
 // Build and deploy commands for Cloudflare Workers Builds, chosen by branch.
 //   node scripts/ci.mjs build    — main: production build; any other branch: preview build (drafts shown, not indexed)
-//   node scripts/ci.mjs deploy   — main: `wrangler deploy`; any other branch: `wrangler versions upload` (a preview version)
+//   node scripts/ci.mjs deploy   — main: `wrangler deploy`; any other branch: `wrangler preview` (a Worker Preview named after the branch)
 // Workers Builds sets WORKERS_CI_BRANCH. Locally, pass BRANCH=... to try either path.
 import { execSync } from "node:child_process";
 
@@ -14,8 +14,9 @@ const run = (cmd) => {
 
 if (step === "build") run(prod ? "npm run build" : "npm run build:preview");
 else if (step === "deploy") {
-  const alias = branch.toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 40);
-  run(prod ? "npx wrangler deploy" : `npx wrangler versions upload --preview-alias ${alias}`);
+  // Branch builds use Cloudflare's Worker Previews: Workers Builds gives them the preview's own tag,
+  // which `wrangler versions upload` refuses ("must match the name of your Worker").
+  run(prod ? "npx wrangler deploy" : "npx wrangler preview");
 } else {
   console.error("usage: node scripts/ci.mjs build|deploy");
   process.exit(1);

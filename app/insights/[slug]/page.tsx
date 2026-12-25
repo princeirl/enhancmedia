@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         <header className="bg-paper">
           <div className="container-x pb-16 pt-16 md:pb-20 md:pt-24">
             <div className="mx-auto max-w-3xl">
-              <div className="flex flex-wrap items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em]">
+              <div className="flex flex-wrap items-center gap-3 text-[0.95rem] font-semibold">
                 <span className="text-gold-ink">{a.category}</span>
                 <span className="h-px w-4 bg-line" aria-hidden />
                 <time dateTime={a.date} className="text-muted">{formatDate(a.date)}</time>
@@ -59,7 +59,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
           <div className="container-x">
             <div className="prose-em mx-auto" dangerouslySetInnerHTML={{ __html: a.html }} />
             <div className="mx-auto mt-16 max-w-[68ch] border-t border-line pt-8">
-              <Link href={c.backLink.href} className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-ink link-draw">{c.backLink.label}</Link>
+              <Link href={c.backLink.href} className="text-[0.95rem] font-semibold text-ink link-draw">{c.backLink.label}</Link>
             </div>
           </div>
         </div>

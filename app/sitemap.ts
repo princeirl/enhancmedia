@@ -4,7 +4,7 @@ import { industries, insights, localBusinesses, services, siteUrl, work } from "
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const stat = ["", "/about", "/leadership", "/services", "/industries", "/work", "/insights", "/contact", "/book-a-consultation", "/privacy-policy", "/terms"];
+  const stat = ["", "/about", "/leadership", "/services", "/industries", "/work", "/insights", "/contact", "/privacy-policy", "/terms"];
   const urls = [
     ...stat,
     ...services.map((s) => `/services/${s.slug}`),

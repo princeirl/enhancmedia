@@ -1,2 +1,17 @@
 /demo/chai-junction /local/chai-junction 302
 /demo/chai-junction/ /local/chai-junction 302
+/services/digital-marketing /services/digital-marketing-websites 301
+/services/web-development /services/digital-marketing-websites 301
+/services/growth-solutions /services/digital-marketing-websites 301
+/services/branding-identity /services/branding 301
+/services/personal-branding /services/branding 301
+/services/pr-strategic-communications /services/pr-political-communications 301
+/services/political-marketing-communications /services/pr-political-communications 301
+/industries/businesses-startups /industries/companies-startups 301
+/industries/corporations /industries/companies-startups 301
+/industries/creators-influencers /industries/creators-public-figures 301
+/industries/celebrities-public-figures /industries/creators-public-figures 301
+/industries/politicians-political-organizations /industries/political-leaders 301
+/industries/educational-institutions /industries/institutions-ngos 301
+/industries/ngos-social-organizations /industries/institutions-ngos 301
+/book-a-consultation /contact 301

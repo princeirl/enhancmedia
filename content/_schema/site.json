@@ -107,6 +107,13 @@
           "label": "Opening hours",
           "type": "text",
           "nullable": true
+        },
+        {
+          "name": "city",
+          "label": "City",
+          "type": "text",
+          "nullable": true,
+          "help": "Shown in the footer and to search engines."
         }
       ],
       "help": "Empty hides a field everywhere on the site."

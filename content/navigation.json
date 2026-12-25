@@ -32,10 +32,10 @@
         "children": []
       },
       {
-        "label": "Industries",
+        "label": "Who we help",
         "href": "/industries",
         "auto": "industries",
-        "allLabel": "All industries",
+        "allLabel": "Everyone we help",
         "children": []
       },
       {
@@ -52,12 +52,8 @@
     },
     "mobileButtons": [
       {
-        "label": "Start a project",
+        "label": "Let’s talk",
         "href": "/contact"
-      },
-      {
-        "label": "Book a consultation",
-        "href": "/book-a-consultation"
       }
     ],
     "openMenu": "Open menu",
@@ -79,20 +75,16 @@
         "href": "/services"
       },
       {
-        "label": "Industries",
+        "label": "Who we help",
         "href": "/industries"
       },
       {
         "label": "Contact",
         "href": "/contact"
-      },
-      {
-        "label": "Book a consultation",
-        "href": "/book-a-consultation"
       }
     ],
     "servicesTitle": "Services",
-    "industriesTitle": "Industries",
+    "industriesTitle": "Who we help",
     "contactTitle": "Contact",
     "whatsappLabel": "WhatsApp",
     "noContact": {

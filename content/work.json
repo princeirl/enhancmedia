@@ -6,7 +6,9 @@
     "client": null,
     "industry": "To be confirmed",
     "category": "Branding",
-    "services": ["branding-identity"],
+    "services": [
+      "branding"
+    ],
     "year": null,
     "cover": null,
     "summary": "Placeholder. A genuine branding project will be described here once supplied and approved.",
@@ -14,7 +16,9 @@
     "challenge": "The client's challenge, as agreed with the client.",
     "strategy": "The strategy we developed.",
     "execution": "What we executed.",
-    "deliverables": ["Deliverables to be listed"],
+    "deliverables": [
+      "Deliverables to be listed"
+    ],
     "results": null,
     "gallery": []
   },
@@ -25,7 +29,9 @@
     "client": null,
     "industry": "To be confirmed",
     "category": "Digital Marketing",
-    "services": ["digital-marketing"],
+    "services": [
+      "digital-marketing-websites"
+    ],
     "year": null,
     "cover": null,
     "summary": "Placeholder. A genuine campaign will be described here once supplied and approved.",
@@ -33,7 +39,9 @@
     "challenge": "The client's challenge, as agreed with the client.",
     "strategy": "The strategy we developed.",
     "execution": "What we executed.",
-    "deliverables": ["Deliverables to be listed"],
+    "deliverables": [
+      "Deliverables to be listed"
+    ],
     "results": null,
     "gallery": []
   },
@@ -44,7 +52,9 @@
     "client": null,
     "industry": "To be confirmed",
     "category": "Web Development",
-    "services": ["web-development"],
+    "services": [
+      "digital-marketing-websites"
+    ],
     "year": null,
     "cover": null,
     "summary": "Placeholder. A genuine website project will be described here once supplied and approved.",
@@ -52,7 +62,9 @@
     "challenge": "The client's challenge, as agreed with the client.",
     "strategy": "The strategy we developed.",
     "execution": "What we executed.",
-    "deliverables": ["Deliverables to be listed"],
+    "deliverables": [
+      "Deliverables to be listed"
+    ],
     "results": null,
     "gallery": []
   },
@@ -63,7 +75,9 @@
     "client": null,
     "industry": "To be confirmed",
     "category": "Personal Branding",
-    "services": ["personal-branding"],
+    "services": [
+      "branding"
+    ],
     "year": null,
     "cover": null,
     "summary": "Placeholder. A genuine personal branding project will be described here once supplied and approved.",
@@ -71,7 +85,9 @@
     "challenge": "The client's challenge, as agreed with the client.",
     "strategy": "The strategy we developed.",
     "execution": "What we executed.",
-    "deliverables": ["Deliverables to be listed"],
+    "deliverables": [
+      "Deliverables to be listed"
+    ],
     "results": null,
     "gallery": []
   },
@@ -82,7 +98,9 @@
     "client": null,
     "industry": "To be confirmed",
     "category": "PR & Communications",
-    "services": ["pr-strategic-communications"],
+    "services": [
+      "pr-political-communications"
+    ],
     "year": null,
     "cover": null,
     "summary": "Placeholder. A genuine PR project will be described here once supplied and approved.",
@@ -90,7 +108,9 @@
     "challenge": "The client's challenge, as agreed with the client.",
     "strategy": "The strategy we developed.",
     "execution": "What we executed.",
-    "deliverables": ["Deliverables to be listed"],
+    "deliverables": [
+      "Deliverables to be listed"
+    ],
     "results": null,
     "gallery": []
   },
@@ -101,7 +121,9 @@
     "client": null,
     "industry": "To be confirmed",
     "category": "Political Marketing",
-    "services": ["political-marketing-communications"],
+    "services": [
+      "pr-political-communications"
+    ],
     "year": null,
     "cover": null,
     "summary": "Placeholder. A genuine political communication project will be described here once supplied and approved.",
@@ -109,7 +131,9 @@
     "challenge": "The client's challenge, as agreed with the client.",
     "strategy": "The strategy we developed.",
     "execution": "What we executed.",
-    "deliverables": ["Deliverables to be listed"],
+    "deliverables": [
+      "Deliverables to be listed"
+    ],
     "results": null,
     "gallery": []
   }

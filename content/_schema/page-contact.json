@@ -100,8 +100,8 @@
       "type": "text"
     },
     {
-      "name": "consultation",
-      "label": "Consultation box",
+      "name": "quick",
+      "label": "WhatsApp box",
       "type": "object",
       "fields": [
         {
@@ -116,9 +116,9 @@
           "type": "textarea"
         },
         {
-          "name": "link",
-          "label": "Link",
-          "type": "link"
+          "name": "button",
+          "label": "Button text",
+          "type": "text"
         }
       ]
     }

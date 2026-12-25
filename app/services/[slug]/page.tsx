@@ -70,7 +70,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <ul className="lg:col-span-6 lg:col-start-7">
             {s.problems.map((p, i) => (
               <li key={p} className="reveal flex gap-6 border-b border-line py-6 first:border-t">
-                <span className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mt-3 h-px w-5 shrink-0 bg-gold" aria-hidden />
                 <span className="text-lg leading-relaxed text-charcoal">{p}</span>
               </li>
             ))}
@@ -119,7 +119,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <ol className="mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
             {s.process.map((p, i) => (
               <li key={p.title} className="reveal border-t-2 border-ink pt-6" style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold-ink">{c.process.stepLabel} {String(i + 1).padStart(2, "0")}</p>
+                <p className="text-[0.95rem] font-semibold text-gold-ink">{c.process.stepLabel} {String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 font-heading text-2xl font-semibold text-ink">{p.title}</h3>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
               </li>

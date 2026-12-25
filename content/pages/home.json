@@ -1,120 +1,97 @@
 {
   "seo": {
-    "title": "Marketing, Branding & Local Business Growth",
-    "description": "Enhanc Media is a strategic marketing, branding and communications agency for businesses, individuals and organizations in India and international markets."
+    "title": "Marketing Agency in Prayagraj",
+    "description": "Enhanc Media is a marketing agency in Prayagraj (Allahabad) for digital marketing, websites, branding, PR, political campaigns and local business growth."
   },
   "hero": {
-    "eyebrow": "Strategy | Creative | Growth",
     "headline": [
-      "We build brands.",
-      "We shape perceptions.",
-      "We create influence."
+      "Be the name",
+      "people remember."
     ],
-    "text": "Strategic thinking, creative execution and powerful communication for businesses, individuals and organizations looking to make a meaningful impact.",
+    "text": "Enhanc Media is a marketing agency in Prayagraj. We bring customers to local businesses, build brands and run digital marketing. We also take on PR and political campaigns.",
     "primary": {
-      "label": "Explore our services",
-      "href": "/services"
+      "label": "Let’s talk on WhatsApp",
+      "href": "https://wa.me/919580390260"
     },
     "secondary": {
-      "label": "Start a project",
-      "href": "/contact"
+      "label": "See our services",
+      "href": "/services"
     },
-    "pillars": [
-      "Strategy",
-      "Branding",
-      "Communications",
-      "Growth"
-    ]
-  },
-  "intro": {
-    "eyebrow": "Who we are",
-    "heading": "More than marketing. A strategic approach to growth.",
-    "lead": "Enhanc Media is a strategic marketing, branding and communications agency. We work with businesses, individuals and organizations that want to be understood clearly, remembered for the right reasons and positioned to grow.",
-    "body": "Our work begins long before the first design or campaign. We take the time to understand who you are, who you need to reach and what stands in the way — then build the strategy, identity and communication to move you forward, and stay to refine it as results come in.",
-    "points": [
-      {
-        "title": "Understanding the client",
-        "text": "Your objectives, audiences, market and constraints come first."
-      },
-      {
-        "title": "Developing effective strategies",
-        "text": "Clear plans, grounded in research rather than assumption."
-      },
-      {
-        "title": "Creating meaningful communication",
-        "text": "Messages that are accurate, relevant and worth paying attention to."
-      },
-      {
-        "title": "Strengthening brand identity",
-        "text": "A consistent presence that people recognize and trust."
-      },
-      {
-        "title": "Executing creative campaigns",
-        "text": "Considered ideas, carried through to a high standard."
-      },
-      {
-        "title": "Supporting sustainable growth",
-        "text": "Progress that is measured, reviewed and built upon."
-      }
-    ],
-    "link": {
-      "label": "More about us",
-      "href": "/about"
-    }
+    "image": "/uploads/2026/12/demo-customer.webp",
+    "imageAlt": "A phone showing the Chai Junction demo menu page",
+    "imageNote": "Chai Junction, a demo we built. Open it",
+    "imageLink": "/local/chai-junction"
   },
   "services": {
-    "eyebrow": "Our expertise",
     "heading": "What we do",
-    "text": "Eight integrated disciplines, working under one strategic direction.",
-    "itemLink": "Learn more"
+    "text": "Four services. Take one, or let us run them together.",
+    "itemLink": "See details"
   },
-  "audiences": {
-    "eyebrow": "Who we work with",
-    "heading": "Built for ambition. Designed for impact.",
-    "text": "Every audience has its own expectations and constraints. Our work is shaped to each.",
-    "itemLink": "Explore",
-    "other": {
-      "eyebrow": "Not listed?",
-      "text": "Tell us about your organization and what you need.",
-      "link": {
-        "label": "Start a conversation",
-        "href": "/contact"
+  "demo": {
+    "heading": "See one of our systems working",
+    "text": "Chai Junction is a sample cafe. Open it as a customer, join the birthday club, then switch to the owner’s view and see what happens next.",
+    "steps": [
+      {
+        "title": "A customer scans the QR",
+        "text": "The menu opens on their phone. No app needed."
+      },
+      {
+        "title": "They join the birthday club",
+        "text": "They choose to hear from the cafe on WhatsApp."
+      },
+      {
+        "title": "The owner sees who to invite back",
+        "text": "Birthdays, missed visits and offers used, in one place."
       }
-    }
+    ],
+    "button": {
+      "label": "Try the demo",
+      "href": "/local/chai-junction"
+    },
+    "image": "/uploads/2026/12/demo-owner.webp",
+    "imageAlt": "The owner’s view in the Chai Junction demo, with sample figures",
+    "imageNote": "Sample figures"
   },
   "work": {
-    "eyebrow": "Selected work",
-    "heading": "Ideas into execution.",
+    "heading": "Our work",
     "link": {
       "label": "View all work",
       "href": "/work"
     },
     "count": 4
   },
-  "approach": {
-    "eyebrow": "Our approach",
-    "heading": "Thoughtful strategy. Purposeful execution.",
-    "lead": "A clear, repeatable method that keeps every engagement focused on its objectives.",
-    "stepLabel": "Stage"
+  "audiences": {
+    "heading": "Who we work with",
+    "text": "From a tea shop to a public campaign, the work starts the same way: with the people you want to reach."
+  },
+  "why": {
+    "heading": "Why work with us",
+    "points": [
+      {
+        "title": "You deal with the people doing the work",
+        "text": "No layers of account managers. You can call or message us directly."
+      },
+      {
+        "title": "You see what your money did",
+        "text": "A plain monthly report: what we did, what came in and what we will change."
+      },
+      {
+        "title": "We tell you when something will not work",
+        "text": "If an idea is not worth your money, we will say so before you spend it."
+      }
+    ]
   },
   "leadership": {
-    "eyebrow": "Leadership",
-    "heading": "The people behind Enhanc Media.",
+    "heading": "The people behind Enhanc Media",
     "link": {
-      "label": "Meet the leadership",
+      "label": "Meet the team",
       "href": "/leadership"
     }
   },
-  "why": {
-    "eyebrow": "Why Enhanc Media",
-    "heading": "Why work with Enhanc Media?",
-    "text": "The principles that shape how we work with every client."
-  },
   "insights": {
-    "eyebrow": "Insights",
-    "heading": "Thinking beyond the ordinary.",
+    "heading": "From our notebook",
     "link": {
-      "label": "All insights",
+      "label": "All articles",
       "href": "/insights"
     },
     "count": 3

@@ -1,15 +1,11 @@
 {
   "cta": {
     "eyebrow": "Let’s talk",
-    "title": "Your next chapter starts with a conversation.",
-    "text": "Have an idea, a challenge or an ambition worth pursuing? Let’s discuss how we can bring it to life.",
+    "title": "What do you want to be known for?",
+    "text": "Tell us about your business or your work. We will reply with an honest view of what would help.",
     "primary": {
       "label": "Let’s talk",
       "href": "/contact"
-    },
-    "secondary": {
-      "label": "Book a consultation",
-      "href": "/book-a-consultation"
     }
   },
   "approach": [

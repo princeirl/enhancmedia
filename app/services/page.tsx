@@ -20,13 +20,10 @@ export default function Services() {
       <section className="bg-white py-20 md:py-28">
         <div className="container-x">
           <ol className="border-t border-ink">
-            {services.map((s, i) => (
+            {services.map((s) => (
               <li key={s.slug} className="reveal border-b border-line">
                 <Link href={`/services/${s.slug}`} className="group grid gap-6 py-12 md:grid-cols-12 md:gap-8 md:py-14">
-                  <span className="text-[0.75rem] font-semibold tracking-[0.2em] text-gold-ink md:col-span-1">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="md:col-span-5">
+                  <div className="md:col-span-6">
                     <h2 className="font-heading text-3xl font-semibold tracking-tight text-ink transition-transform duration-500 group-hover:translate-x-2 md:text-4xl">
                       {s.title}
                     </h2>
@@ -40,7 +37,7 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-ink md:col-span-1 md:text-right">
+                  <span className="text-[0.95rem] font-semibold text-ink md:col-span-1 md:text-right">
                     <span className="link-draw">{c.itemLink}</span>
                   </span>
                 </Link>

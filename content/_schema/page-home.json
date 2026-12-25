@@ -32,14 +32,9 @@
     },
     {
       "name": "hero",
-      "label": "Hero",
+      "label": "Opening",
       "type": "object",
       "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
         {
           "name": "headline",
           "label": "Headline lines",
@@ -67,71 +62,27 @@
           "type": "link"
         },
         {
-          "name": "pillars",
-          "label": "Words along the bottom",
-          "type": "list",
-          "of": {
-            "name": "word",
-            "label": "Word",
-            "type": "text"
-          }
-        }
-      ]
-    },
-    {
-      "name": "intro",
-      "label": "Who we are",
-      "type": "object",
-      "fields": [
+          "name": "image",
+          "label": "Phone picture",
+          "type": "image",
+          "nullable": true,
+          "help": "A tall phone screenshot. A real team photo works too."
+        },
         {
-          "name": "eyebrow",
-          "label": "Small label",
+          "name": "imageAlt",
+          "label": "Picture description",
           "type": "text"
         },
         {
-          "name": "heading",
-          "label": "Heading",
-          "type": "text",
-          "required": true
+          "name": "imageNote",
+          "label": "Line under the picture",
+          "type": "text"
         },
         {
-          "name": "lead",
-          "label": "Lead",
-          "type": "textarea"
-        },
-        {
-          "name": "body",
-          "label": "Body",
-          "type": "textarea"
-        },
-        {
-          "name": "points",
-          "label": "Points",
-          "type": "list",
-          "of": {
-            "name": "item",
-            "label": "Point",
-            "type": "object",
-            "fields": [
-              {
-                "name": "title",
-                "label": "Title",
-                "type": "text",
-                "required": true
-              },
-              {
-                "name": "text",
-                "label": "Text",
-                "type": "textarea"
-              }
-            ]
-          },
-          "itemTitle": "title"
-        },
-        {
-          "name": "link",
-          "label": "Link",
-          "type": "link"
+          "name": "imageLink",
+          "label": "Picture opens",
+          "type": "url",
+          "nullable": true
         }
       ]
     },
@@ -140,11 +91,6 @@
       "label": "What we do",
       "type": "object",
       "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
         {
           "name": "heading",
           "label": "Heading",
@@ -165,15 +111,10 @@
       "help": "The services themselves are edited under Services."
     },
     {
-      "name": "audiences",
-      "label": "Who we work with",
+      "name": "demo",
+      "label": "See it working",
       "type": "object",
       "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
         {
           "name": "heading",
           "label": "Heading",
@@ -186,44 +127,57 @@
           "type": "textarea"
         },
         {
-          "name": "itemLink",
-          "label": "Link on each industry",
+          "name": "steps",
+          "label": "Steps",
+          "type": "list",
+          "itemTitle": "title",
+          "of": {
+            "name": "item",
+            "label": "Point",
+            "type": "object",
+            "fields": [
+              {
+                "name": "title",
+                "label": "Title",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "text",
+                "label": "Text",
+                "type": "textarea"
+              }
+            ]
+          }
+        },
+        {
+          "name": "button",
+          "label": "Button",
+          "type": "link"
+        },
+        {
+          "name": "image",
+          "label": "Picture",
+          "type": "image",
+          "nullable": true
+        },
+        {
+          "name": "imageAlt",
+          "label": "Picture description",
           "type": "text"
         },
         {
-          "name": "other",
-          "label": "Last tile",
-          "type": "object",
-          "fields": [
-            {
-              "name": "eyebrow",
-              "label": "Small label",
-              "type": "text"
-            },
-            {
-              "name": "text",
-              "label": "Text",
-              "type": "textarea"
-            },
-            {
-              "name": "link",
-              "label": "Link",
-              "type": "link"
-            }
-          ]
+          "name": "imageNote",
+          "label": "Line under the picture",
+          "type": "text"
         }
       ]
     },
     {
       "name": "work",
-      "label": "Selected work",
+      "label": "Our work",
       "type": "object",
       "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
         {
           "name": "heading",
           "label": "Heading",
@@ -246,15 +200,10 @@
       "help": "Shown only when a project is published."
     },
     {
-      "name": "approach",
-      "label": "Our approach",
+      "name": "audiences",
+      "label": "Who we work with",
       "type": "object",
       "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
         {
           "name": "heading",
           "label": "Heading",
@@ -262,28 +211,55 @@
           "required": true
         },
         {
-          "name": "lead",
-          "label": "Lead",
+          "name": "text",
+          "label": "Text",
           "type": "textarea"
-        },
-        {
-          "name": "stepLabel",
-          "label": "Stage label",
-          "type": "text"
         }
       ],
-      "help": "The stages are under Shared sections."
+      "help": "The list is edited under Industries."
+    },
+    {
+      "name": "why",
+      "label": "Why work with us",
+      "type": "object",
+      "fields": [
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "points",
+          "label": "Reasons",
+          "type": "list",
+          "itemTitle": "title",
+          "of": {
+            "name": "item",
+            "label": "Point",
+            "type": "object",
+            "fields": [
+              {
+                "name": "title",
+                "label": "Title",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "text",
+                "label": "Text",
+                "type": "textarea"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "leadership",
       "label": "Leadership",
       "type": "object",
       "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
         {
           "name": "heading",
           "label": "Heading",
@@ -298,39 +274,10 @@
       ]
     },
     {
-      "name": "why",
-      "label": "Why Enhanc Media",
-      "type": "object",
-      "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
-        {
-          "name": "heading",
-          "label": "Heading",
-          "type": "text",
-          "required": true
-        },
-        {
-          "name": "text",
-          "label": "Text",
-          "type": "textarea"
-        }
-      ],
-      "help": "The principles are under Shared sections."
-    },
-    {
       "name": "insights",
-      "label": "Insights",
+      "label": "Articles",
       "type": "object",
       "fields": [
-        {
-          "name": "eyebrow",
-          "label": "Small label",
-          "type": "text"
-        },
         {
           "name": "heading",
           "label": "Heading",

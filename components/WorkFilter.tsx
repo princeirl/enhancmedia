@@ -25,7 +25,7 @@ export function WorkFilter({
             type="button"
             aria-pressed={active === c}
             onClick={() => setActive(c)}
-            className={`border px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
+            className={`border px-4 py-2 text-[0.95rem] font-semibold transition-colors ${
               active === c ? "border-ink bg-ink text-white" : "border-line bg-white text-charcoal hover:border-ink"
             }`}
           >

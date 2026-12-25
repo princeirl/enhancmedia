@@ -1,11 +1,20 @@
 import Link from "next/link";
-import { Artwork, ArticleCard, ButtonLink, CtaBand, Portrait, ProjectCard, SectionHeading, DraftMark } from "@/components/ui";
-import { industries, insights, page, services, shared, team, work } from "@/lib/content";
+import { ArticleCard, ButtonLink, CtaBand, DraftMark, Portrait, ProjectCard, SectionHeading } from "@/components/ui";
+import { industries, insights, page, services, team, work } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 const h = page("home");
 
 export const metadata = pageMeta({ ...h.seo, path: "/" });
+
+/** A phone frame around a real screenshot. */
+function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  return (
+    <div className={`mx-auto w-full max-w-[290px] rounded-[2.4rem] border border-white/15 bg-[#050505] p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75)] ${className}`}>
+      <img src={src} alt={alt} width={780} height={1500} className="block h-auto w-full rounded-[1.9rem]" />
+    </div>
+  );
+}
 
 export default function Home() {
   const projects = work().slice(0, h.work.count);
@@ -14,249 +23,170 @@ export default function Home() {
 
   return (
     <>
-      {/* 01 — Hero */}
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <div
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,rgba(185,154,112,0.16),transparent_55%),radial-gradient(ellipse_at_10%_100%,rgba(255,255,255,0.05),transparent_50%)]"
-          aria-hidden
-        />
-        <div className="pointer-events-none absolute -right-[22rem] top-1/2 -z-10 h-[900px] w-[900px] -translate-y-1/2 text-white/[0.09] md:-right-56 lg:-right-24" aria-hidden>
-          <Artwork variant={0} className="animate-drift h-full w-full" />
-        </div>
-        <div className="container-x flex min-h-[calc(100svh-72px)] flex-col justify-between pb-10 pt-20 md:min-h-[calc(100svh-84px)] md:pt-28">
-          <div className="max-w-5xl">
-            <p className="eyebrow rise-in flex items-center gap-3 text-gold">
-              <span className="h-px w-8 bg-gold" aria-hidden />
-              {h.hero.eyebrow}
-            </p>
-            <h1 className="display mt-8 text-[2.7rem] sm:text-6xl md:text-7xl lg:text-[5.6rem]">
+      {/* Opening */}
+      <section className="overflow-hidden bg-ink text-white">
+        <div className="container-x grid items-center gap-14 pb-16 pt-14 md:pt-20 lg:min-h-[calc(100svh-84px)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:py-16">
+          <div>
+            <h1 className="display text-[2.9rem] sm:text-6xl xl:text-[5.2rem]">
               {h.hero.headline.map((line, i) => (
-                <span key={line} className="rise-in block" style={{ ["--d" as string]: `${120 + i * 110}ms` }}>
+                <span key={line} className="rise-in block" style={{ ["--d" as string]: `${i * 90}ms` }}>
                   {i === h.hero.headline.length - 1 ? <span className="text-gold">{line}</span> : line}
                 </span>
               ))}
             </h1>
-            <p className="rise-in mt-9 max-w-2xl text-lg leading-relaxed text-mist md:text-xl" style={{ ["--d" as string]: "480ms" }}>
+            <p className="rise-in mt-8 max-w-xl text-lg leading-relaxed text-[#cfcfcc] md:text-xl" style={{ ["--d" as string]: "220ms" }}>
               {h.hero.text}
             </p>
-            <div className="rise-in mt-11 flex flex-col gap-4 sm:flex-row" style={{ ["--d" as string]: "600ms" }}>
+            <div className="rise-in mt-10 flex flex-col gap-4 sm:flex-row" style={{ ["--d" as string]: "320ms" }}>
               <ButtonLink href={h.hero.primary.href} tone="light">{h.hero.primary.label}</ButtonLink>
               <ButtonLink href={h.hero.secondary.href} tone="light" variant="outline">{h.hero.secondary.label}</ButtonLink>
             </div>
           </div>
-          <div className="mt-20 grid grid-cols-2 gap-6 border-t border-line-dark pt-8 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-mist sm:grid-cols-4">
-            {h.hero.pillars.map((w, i) => (
-              <span key={w} className="rise-in flex items-center gap-3" style={{ ["--d" as string]: `${700 + i * 80}ms` }}>
-                <span className="text-gold">0{i + 1}</span>
-                {w}
-              </span>
-            ))}
-          </div>
+          {h.hero.image && (
+            <div className="rise-in" style={{ ["--d" as string]: "260ms" }}>
+              <Phone src={h.hero.image} alt={h.hero.imageAlt} />
+              <p className="mt-5 text-center text-[0.95rem] text-mist">
+                {h.hero.imageLink ? <Link href={h.hero.imageLink} className="underline decoration-gold underline-offset-4 hover:text-white">{h.hero.imageNote}</Link> : h.hero.imageNote}
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 02 — Introduction */}
-      <section className="bg-paper py-24 md:py-36">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading eyebrow={h.intro.eyebrow} index="01" title={h.intro.heading} />
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="reveal font-heading text-2xl font-medium leading-snug text-ink md:text-[1.75rem]">{h.intro.lead}</p>
-            <p className="reveal mt-7 text-lg leading-relaxed text-muted">{h.intro.body}</p>
-            <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              {h.intro.points.map((p, i) => (
-                <li key={p.title} className="reveal border-t border-line pt-5" style={{ ["--reveal-delay" as string]: `${(i % 2) * 90}ms` }}>
-                  <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-gold-ink">0{i + 1}</p>
-                  <p className="mt-2 font-heading text-lg font-semibold text-ink">{p.title}</p>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
+      {/* What we do */}
+      <section className="bg-white py-20 md:py-28">
+        <div className="container-x">
+          <SectionHeading title={h.services.heading} lead={h.services.text} />
+          <ul className="mt-12 grid gap-px border border-line bg-line md:mt-16 md:grid-cols-2">
+            {services.map((s) => (
+              <li key={s.slug} className="reveal bg-white">
+                <Link href={`/services/${s.slug}`} className="group flex h-full flex-col p-7 transition-colors duration-300 hover:bg-paper md:p-10">
+                  <h3 className="font-heading text-[1.7rem] font-semibold leading-tight text-ink md:text-[2rem]">{s.title}</h3>
+                  <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">{s.short}</p>
+                  <p className="mt-5 flex-1 leading-relaxed text-charcoal">{s.offerings.map((o) => o.title).join(", ")}</p>
+                  <span className="mt-8 inline-flex items-center gap-3 font-semibold text-ink">
+                    {h.services.itemLink}
+                    <span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-12" aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* See it working */}
+      <section className="bg-gold py-20 text-ink md:py-28">
+        <div className="container-x grid items-center gap-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div>
+            <h2 className="display text-[2.1rem] sm:text-5xl lg:text-[3.6rem]">{h.demo.heading}</h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">{h.demo.text}</p>
+            <ul className="mt-10 max-w-xl divide-y divide-ink/25 border-y border-ink/25">
+              {h.demo.steps.map((s) => (
+                <li key={s.title} className="py-5">
+                  <p className="font-heading text-xl font-semibold">{s.title}</p>
+                  <p className="mt-1 leading-relaxed">{s.text}</p>
                 </li>
               ))}
             </ul>
-            <div className="reveal mt-12">
-              <ButtonLink href={h.intro.link.href} variant="text">{h.intro.link.label}</ButtonLink>
+            <div className="mt-10"><ButtonLink href={h.demo.button.href}>{h.demo.button.label}</ButtonLink></div>
+          </div>
+          {h.demo.image && (
+            <div>
+              <Phone src={h.demo.image} alt={h.demo.imageAlt} />
+              <p className="mt-5 text-center text-[0.95rem]">{h.demo.imageNote}</p>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* 03 — What we do */}
-      <section className="border-t border-line bg-white py-24 md:py-36">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeading eyebrow={h.services.eyebrow} index="02" title={h.services.heading} className="max-w-2xl" />
-            <p className="reveal max-w-md text-lg leading-relaxed text-muted">{h.services.text}</p>
-          </div>
-          <ol className="mt-16 border-t border-ink">
-            {services.map((s, i) => (
-              <li key={s.slug} className="reveal border-b border-line">
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group relative grid items-baseline gap-3 py-8 transition-colors md:grid-cols-12 md:gap-8 md:py-10"
-                >
-                  <span className="absolute inset-x-0 bottom-[-1px] h-px origin-left scale-x-0 bg-gold transition-transform duration-700 group-hover:scale-x-100" aria-hidden />
-                  <span className="text-[0.75rem] font-semibold tracking-[0.2em] text-gold-ink md:col-span-1">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-heading text-[1.7rem] font-semibold leading-tight tracking-tight text-ink transition-transform duration-500 group-hover:translate-x-2 md:col-span-5 md:text-4xl">
-                    {s.title}
-                  </h3>
-                  <p className="text-[0.98rem] leading-relaxed text-muted md:col-span-4">{s.short}</p>
-                  <span className="mt-2 inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink md:col-span-2 md:mt-0 md:justify-end">
-                    {h.services.itemLink}
-                    <span className="h-px w-5 bg-gold transition-all duration-500 group-hover:w-9" aria-hidden />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 04 — Who we work with */}
-      <section className="bg-ink py-24 text-white md:py-36">
-        <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <SectionHeading tone="light" eyebrow={h.audiences.eyebrow} index="03" title={h.audiences.heading} className="lg:col-span-7" />
-            <p className="reveal self-end text-lg leading-relaxed text-mist lg:col-span-4 lg:col-start-9">{h.audiences.text}</p>
-          </div>
-          <ul className="mt-16 grid border-l border-t border-line-dark sm:grid-cols-2 lg:grid-cols-3">
-            {industries.map((ind, i) => (
-              <li key={ind.slug} className="reveal border-b border-r border-line-dark" style={{ ["--reveal-delay" as string]: `${(i % 4) * 70}ms` }}>
-                <Link href={`/industries/${ind.slug}`} className="group flex h-full flex-col p-7 transition-colors duration-500 hover:bg-white/[0.04] md:p-8">
-                  <span className="text-[0.7rem] font-semibold tracking-[0.2em] text-gold">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-8 font-heading text-xl font-semibold leading-snug">{ind.title}</h3>
-                  <p className="mt-3 flex-1 text-[0.92rem] leading-relaxed text-mist">{ind.short}</p>
-                  <span className="mt-8 inline-flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.2em]">
-                    {h.audiences.itemLink}
-                    <span className="h-px w-5 bg-gold transition-all duration-500 group-hover:w-9" aria-hidden />
-                  </span>
-                </Link>
-              </li>
-            ))}
-            <li className="reveal border-b border-r border-line-dark">
-              <Link href={h.audiences.other.link.href} className="group flex h-full flex-col justify-between bg-gold p-7 text-ink md:p-8">
-                <span className="eyebrow">{h.audiences.other.eyebrow}</span>
-                <span className="mt-8 font-heading text-xl font-semibold leading-snug">{h.audiences.other.text}</span>
-                <span className="mt-8 inline-flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.2em]">
-                  {h.audiences.other.link.label}
-                  <span className="h-px w-5 bg-ink transition-all duration-500 group-hover:w-9" aria-hidden />
-                </span>
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* 05 — Selected work (shown only when genuine, approved projects exist; placeholders in preview) */}
+      {/* Our work: only genuine, approved projects (placeholders in preview) */}
       {projects.length > 0 && (
-        <section className="bg-paper py-24 md:py-36">
+        <section className="bg-paper py-20 md:py-28">
           <div className="container-x">
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <SectionHeading eyebrow={h.work.eyebrow} index="04" title={h.work.heading} className="max-w-2xl" />
-              <div className="reveal"><ButtonLink href={h.work.link.href} variant="text">{h.work.link.label}</ButtonLink></div>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeading title={h.work.heading} />
+              <ButtonLink href={h.work.link.href} variant="text" className="self-start md:self-auto">{h.work.link.label}</ButtonLink>
             </div>
-            <div className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-2">
-              {projects.map((p, i) => (
-                <ProjectCard key={p.slug} project={p} index={i} />
-              ))}
+            <div className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2">
+              {projects.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* 06 — Our approach */}
-      <section className="border-t border-line bg-white py-24 md:py-36">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow={h.approach.eyebrow}
-            index="05"
-            title={h.approach.heading}
-            lead={h.approach.lead}
-            className="max-w-3xl"
-          />
-          <ol className="relative mt-20 grid gap-12 md:grid-cols-5 md:gap-6">
-            <span className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-line md:left-0 md:top-[7px] md:h-px md:w-full" aria-hidden />
-            {shared.approach.map((st, i) => (
-              <li key={st.title} className="reveal relative pl-10 md:pl-0 md:pt-12" style={{ ["--reveal-delay" as string]: `${i * 110}ms` }}>
-                <span className="absolute left-0 top-1 block h-[15px] w-[15px] border border-gold bg-white md:top-0" aria-hidden>
-                  <span className="absolute inset-[4px] bg-gold" />
-                </span>
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold-ink">{h.approach.stepLabel} {String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 font-heading text-2xl font-semibold uppercase tracking-[0.04em] text-ink">{st.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{st.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 07 — Leadership */}
-      <section className="bg-paper py-24 md:py-36">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeading eyebrow={h.leadership.eyebrow} index="06" title={h.leadership.heading} className="max-w-2xl" />
-            <div className="reveal"><ButtonLink href={h.leadership.link.href} variant="text">{h.leadership.link.label}</ButtonLink></div>
-          </div>
-          <ul className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {people.map((p, i) => (
-              <li key={p.slug} className="reveal group" style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
-                <Portrait person={p} />
-                <div className="mt-6 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-heading text-xl font-semibold text-ink">{p.name}</h3>
-                    <p className="mt-1 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-gold-ink">{p.role}</p>
-                  </div>
-                  <DraftMark item={p} />
-                </div>
-                {p.summary && <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.summary}</p>}
+      {/* Who we work with */}
+      <section className="bg-paper py-20 md:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <SectionHeading title={h.audiences.heading} lead={h.audiences.text} />
+          <ul className="border-t border-ink">
+            {industries.map((ind) => (
+              <li key={ind.slug} className="border-b border-line">
+                <Link href={`/industries/${ind.slug}`} className="group grid items-center gap-x-8 gap-y-1 py-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+                  <span>
+                    <span className="block font-heading text-2xl font-semibold text-ink">{ind.title}</span>
+                    <span className="mt-1.5 block leading-relaxed text-muted">{ind.short}</span>
+                  </span>
+                  <span className="hidden text-2xl text-gold-ink transition-transform duration-300 group-hover:translate-x-1.5 sm:block" aria-hidden>→</span>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 08 — Why Enhanc Media */}
-      <section className="border-t border-line bg-white py-24 md:py-36">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32">
-              <SectionHeading eyebrow={h.why.eyebrow} index="07" title={h.why.heading} />
-              <p className="reveal mt-6 text-lg leading-relaxed text-muted">{h.why.text}</p>
-            </div>
-          </div>
-          <ul className="grid gap-px bg-line lg:col-span-8 sm:grid-cols-2">
-            {shared.principles.map((p, i) => (
-              <li key={p.title} className={`reveal bg-white p-7 md:p-9 ${i === shared.principles.length - 1 ? "sm:col-span-2" : ""}`}>
-                <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-gold-ink">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-4 font-heading text-xl font-semibold text-ink">{p.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
+      {/* Why work with us */}
+      <section className="bg-white py-20 md:py-28">
+        <div className="container-x">
+          <SectionHeading title={h.why.heading} />
+          <ul className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-12">
+            {h.why.points.map((p) => (
+              <li key={p.title} className="reveal border-t-2 border-ink pt-6">
+                <h3 className="font-heading text-2xl font-semibold leading-snug text-ink">{p.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-muted">{p.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 09 — Insights (shown only when articles are published; drafts in preview) */}
+      {/* Articles: only when published (drafts in preview) */}
       {articles.length > 0 && (
-        <section className="bg-paper py-24 md:py-36">
+        <section className="bg-paper py-20 md:py-28">
           <div className="container-x">
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <SectionHeading eyebrow={h.insights.eyebrow} index="08" title={h.insights.heading} className="max-w-2xl" />
-              <div className="reveal"><ButtonLink href={h.insights.link.href} variant="text">{h.insights.link.label}</ButtonLink></div>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeading title={h.insights.heading} />
+              <ButtonLink href={h.insights.link.href} variant="text" className="self-start md:self-auto">{h.insights.link.label}</ButtonLink>
             </div>
-            <div className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-3">
-              {articles.map((a, i) => (
-                <ArticleCard key={a.slug} article={a} index={i} />
-              ))}
+            <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
+              {articles.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* 10 — Final call to action */}
+      {/* Leadership */}
+      <section className="bg-paper py-20 md:py-28">
+        <div className="container-x">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading title={h.leadership.heading} />
+            <ButtonLink href={h.leadership.link.href} variant="text" className="self-start md:self-auto">{h.leadership.link.label}</ButtonLink>
+          </div>
+          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {people.map((p) => (
+              <li key={p.slug} className="reveal group">
+                <Portrait person={p} />
+                <h3 className="mt-5 font-heading text-xl font-semibold text-ink">{p.name}</h3>
+                <p className="mt-1 font-semibold text-gold-ink">{p.role}</p>
+                <DraftMark item={p} />
+                {p.summary && <p className="mt-3 leading-relaxed text-muted">{p.summary}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <CtaBand />
     </>
   );
 }
-

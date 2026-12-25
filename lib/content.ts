@@ -46,6 +46,7 @@ export type Site = Omit<typeof siteData, "legalName" | "brand" | "contact" | "so
     whatsapp: string | null;
     address: string | null;
     hours: string | null;
+    city: string | null;
   };
   social: { label: string; url: string }[];
   forms: { endpoint: string; turnstileSiteKey: string | null };
@@ -81,7 +82,6 @@ import insightsPage from "@/content/pages/insights.json";
 import articlePage from "@/content/pages/article.json";
 import leadershipPage from "@/content/pages/leadership.json";
 import contactPage from "@/content/pages/contact.json";
-import bookPage from "@/content/pages/book-a-consultation.json";
 import localPage from "@/content/pages/local.json";
 import notFoundPage from "@/content/pages/not-found.json";
 
@@ -99,7 +99,6 @@ const pages = {
   article: articlePage,
   leadership: leadershipPage,
   contact: contactPage,
-  "book-a-consultation": bookPage,
   local: localPage,
   "not-found": notFoundPage,
 };

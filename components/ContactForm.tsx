@@ -95,7 +95,7 @@ export function ContactForm({ intent, text: t, endpoint, turnstileSiteKey, servi
         <button
           type="button"
           onClick={() => setState({ kind: "idle" })}
-          className="mt-8 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-ink link-draw"
+          className="mt-8 text-[0.95rem] font-semibold text-ink link-draw"
         >
           {t.success.again}
         </button>
@@ -182,7 +182,7 @@ export function ContactForm({ intent, text: t, endpoint, turnstileSiteKey, servi
         )}
 
         <fieldset className="md:col-span-2" aria-describedby={errors.contactMethod ? "contactMethod-error" : undefined}>
-          <legend className="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink">
+          <legend className="mb-3 text-[0.95rem] font-semibold text-ink">
             {t.fields.contactMethod} <span aria-hidden className="text-gold-ink">*</span>
           </legend>
           <div className="flex flex-wrap gap-3">
@@ -254,7 +254,7 @@ export function ContactForm({ intent, text: t, endpoint, turnstileSiteKey, servi
         <button
           type="submit"
           disabled={sending}
-          className="group inline-flex items-center justify-center gap-4 bg-ink px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-charcoal disabled:cursor-wait disabled:opacity-70"
+          className="group inline-flex items-center justify-center gap-4 bg-ink px-8 py-4 text-[0.95rem] font-semibold text-white transition-colors hover:bg-charcoal disabled:cursor-wait disabled:opacity-70"
         >
           {sending ? t.sending : intent === "consultation" ? t.submitConsultation : t.submitInquiry}
           <span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" aria-hidden />
@@ -273,7 +273,7 @@ function inputCls(invalid: boolean) {
 
 function Label({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink">
+    <label htmlFor={htmlFor} className="text-[0.95rem] font-semibold text-ink">
       {children}
       {required && <span aria-hidden className="text-gold-ink"> *</span>}
     </label>

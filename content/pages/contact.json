@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "Contact Us",
-    "description": "Tell Enhanc Media about your project, challenge or ambition. We respond to every genuine inquiry."
+    "description": "Talk to Enhanc Media in Prayagraj on WhatsApp, by phone, by email or through the form."
   },
   "hero": {
     "eyebrow": "Contact",
-    "title": "Let’s start with a conversation.",
-    "lead": "Tell us about your organization, your objectives and what you would like to achieve. We read every inquiry and respond using your preferred contact method.",
+    "title": "Let’s talk.",
+    "lead": "WhatsApp is the quickest way to reach us. If you prefer, send the form and we will reply the way you choose.",
     "art": 2
   },
   "direct": {
@@ -17,12 +17,9 @@
     "fallback": "The quickest way to reach our team is through the contact form or by emailing us directly. Your inquiry will go straight to our team."
   },
   "officeLabel": "Office",
-  "consultation": {
-    "heading": "Prefer to talk it through?",
-    "text": "Request a consultation and we will arrange a time that suits you.",
-    "link": {
-      "label": "Book a consultation",
-      "href": "/book-a-consultation"
-    }
+  "quick": {
+    "heading": "Message us now",
+    "text": "Tell us your name, your business and what you need. A few lines are enough.",
+    "button": "Open WhatsApp"
   }
 }

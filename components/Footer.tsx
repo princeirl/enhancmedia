@@ -50,7 +50,7 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              {c.address && <li className="pt-2 text-mist">{c.address}</li>}
+              {(c.address || c.city) && <li className="pt-2 text-mist">{c.address ?? c.city}</li>}
             </ul>
           ) : (
             <div className="mt-5 space-y-3">

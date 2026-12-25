@@ -148,7 +148,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
                         {item.allLabel && (
                           <Link
                             href={item.href}
-                            className="mt-1 block border-t border-line px-4 pb-2 pt-3 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold-ink hover:text-ink"
+                            className="mt-1 block border-t border-line px-4 pb-2 pt-3 text-[0.95rem] font-semibold text-gold-ink hover:text-ink"
                           >
                             {item.allLabel} →
                           </Link>
@@ -175,7 +175,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
         <div className="flex items-center gap-3">
           <Link
             href={text.cta.href}
-            className="group hidden items-center gap-3 whitespace-nowrap bg-ink px-5 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-charcoal sm:inline-flex"
+            className="group hidden items-center gap-3 whitespace-nowrap bg-ink px-5 py-3 text-[0.95rem] font-semibold text-white transition-colors hover:bg-charcoal sm:inline-flex"
           >
             {text.cta.label}
             <span className="h-px w-5 bg-gold transition-all duration-500 group-hover:w-8" aria-hidden />
@@ -255,7 +255,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
               <Link
                 key={b.href + i}
                 href={b.href}
-                className={`px-6 py-4 text-center text-[0.75rem] font-semibold uppercase tracking-[0.22em] ${
+                className={`px-6 py-4 text-center text-[0.95rem] font-semibold ${
                   i === 0 ? "bg-ink text-white" : "border border-ink text-ink"
                 }`}
               >

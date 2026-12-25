@@ -54,7 +54,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
           <ul className="lg:col-span-6 lg:col-start-7">
             {ind.challenges.map((c, i) => (
               <li key={c} className="reveal flex gap-6 border-b border-line py-6 first:border-t">
-                <span className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mt-3 h-px w-5 shrink-0 bg-gold" aria-hidden />
                 <span className="text-lg leading-relaxed text-charcoal">{c}</span>
               </li>
             ))}

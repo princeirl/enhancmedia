@@ -61,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             description: site.description,
             slogan: site.tagline,
             founder: { "@type": "Person", name: site.founder },
+            ...(site.contact.city ? { address: { "@type": "PostalAddress", addressLocality: site.contact.city.split(",")[0], addressCountry: "IN" } } : {}),
             ...(site.contact.email ? { email: site.contact.email } : {}),
             ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
             ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),

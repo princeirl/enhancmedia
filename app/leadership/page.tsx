@@ -27,7 +27,7 @@ export default function Leadership() {
                     <h2 className="font-heading text-2xl font-semibold text-ink">{p.name}</h2>
                     <DraftMark item={p} />
                   </div>
-                  <p className="mt-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-gold-ink">{p.role}</p>
+                  <p className="mt-2 text-[0.95rem] font-semibold text-gold-ink">{p.role}</p>
                   {(p.summary || p.bio) && (
                     <p className="mt-4 leading-relaxed text-muted">{p.summary ?? p.bio}</p>
                   )}
@@ -36,7 +36,7 @@ export default function Leadership() {
                       href={p.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink link-draw"
+                      className="mt-5 inline-block text-[0.95rem] font-semibold text-ink link-draw"
                     >
                       {c.profileLink} <span className="sr-only">— {p.name} {shared.labels.opensInNewTab}</span>
                     </a>

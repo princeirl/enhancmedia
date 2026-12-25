@@ -17,7 +17,7 @@ export function ButtonLink({
   className?: string;
 }) {
   const base =
-    "group inline-flex items-center justify-center gap-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300";
+    "group inline-flex items-center justify-center gap-4 text-[0.95rem] font-semibold transition-colors duration-300";
   const styles = {
     solid: tone === "dark" ? "bg-ink px-7 py-4 text-white hover:bg-charcoal" : "bg-white px-7 py-4 text-ink hover:bg-paper",
     outline:
@@ -80,7 +80,7 @@ export function SectionHeading({
 // ---------- Placeholder marking ----------
 export function PlaceholderTag({ children = "Placeholder" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 border border-dashed border-gold-ink bg-[#fbf6ee] px-2 py-1 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-gold-ink">
+    <span className="inline-flex items-center gap-1.5 border border-dashed border-gold-ink bg-[#fbf6ee] px-2 py-1 text-[0.95rem] font-bold text-gold-ink">
       <span className="h-1.5 w-1.5 rounded-full bg-gold-ink" aria-hidden />
       {children}
     </span>
@@ -106,7 +106,6 @@ export function PageHero({
   title,
   lead,
   children,
-  art = 0,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -116,9 +115,6 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-paper">
-      <div className="pointer-events-none absolute -right-40 top-1/2 hidden h-[640px] w-[640px] -translate-y-1/2 text-ink/[0.07] md:block" aria-hidden>
-        <Artwork variant={art} className="h-full w-full" />
-      </div>
       <div className="container-x relative pb-20 pt-16 md:pb-28 md:pt-24">
         <div className="max-w-4xl">
           <p className="eyebrow rise-in flex items-center gap-3 text-gold-ink">
@@ -149,20 +145,13 @@ export function CtaBand({ title = shared.cta.title, text = shared.cta.text }: { 
   const c = shared.cta;
   return (
     <section className="relative overflow-hidden bg-ink text-white">
-      <div className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[900px] w-[900px] -translate-x-1/2 text-white/[0.06]" aria-hidden>
-        <Artwork variant={0} className="animate-drift h-full w-full" />
-      </div>
       <div className="container-x relative py-24 text-center md:py-36">
         <div className="reveal mx-auto max-w-4xl">
-          <p className="eyebrow text-gold">{c.eyebrow}</p>
-          <h2 className="display mt-6 text-[2.3rem] sm:text-5xl lg:text-[4rem]">{title}</h2>
+          <h2 className="display text-[2.3rem] sm:text-5xl lg:text-[4rem]">{title}</h2>
           <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-mist">{text}</p>
           <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink href={c.primary.href} tone="light">
               {c.primary.label}
-            </ButtonLink>
-            <ButtonLink href={c.secondary.href} tone="light" variant="outline">
-              {c.secondary.label}
             </ButtonLink>
           </div>
         </div>
@@ -291,7 +280,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             <h3 className="mt-2 font-heading text-xl font-semibold text-ink">{project.title}</h3>
             <p className="mt-1 text-sm text-muted">{project.client ?? project.industry}</p>
           </div>
-          <span className="mt-6 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-ink link-draw">{shared.labels.viewCaseStudy}</span>
+          <span className="mt-6 text-[0.95rem] font-semibold text-ink link-draw">{shared.labels.viewCaseStudy}</span>
         </div>
       </Link>
     </article>
@@ -316,7 +305,7 @@ export function ArticleCard({ article, index = 0 }: { article: Article; index?: 
             </span>
           )}
         </div>
-        <div className="mt-5 flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em]">
+        <div className="mt-5 flex items-center gap-3 text-[0.95rem] font-semibold">
           <span className="text-gold-ink">{article.category}</span>
           <span className="h-px w-4 bg-line" aria-hidden />
           <time dateTime={article.date} className="text-muted">
@@ -355,7 +344,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 export function Breadcrumbs({ items }: { items: { href: string; label: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="border-b border-line bg-paper">
-      <ol className="container-x flex flex-wrap items-center gap-2 py-4 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-muted">
+      <ol className="container-x flex flex-wrap items-center gap-2 py-4 text-[0.95rem] font-medium text-muted">
         <li>
           <Link href="/" className="hover:text-ink">{shared.labels.home}</Link>
         </li>

@@ -1,12 +1,12 @@
 {
-  "eyebrow": "Service {number} · {title}",
+  "eyebrow": "What we do",
   "primary": {
-    "label": "Discuss your project",
+    "label": "Let’s talk",
     "href": "/contact"
   },
   "secondary": {
-    "label": "Book a consultation",
-    "href": "/book-a-consultation"
+    "label": "All services",
+    "href": "/services"
   },
   "problems": {
     "eyebrow": "Problems we address",

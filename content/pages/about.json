@@ -1,20 +1,20 @@
 {
   "seo": {
     "title": "About Us",
-    "description": "Enhanc Media is a strategic marketing, branding and communications agency. Learn who we are, what we believe and how we work."
+    "description": "Enhanc Media is a marketing agency in Prayagraj. Learn who we are, what we believe and how we work."
   },
   "hero": {
     "eyebrow": "About Enhanc Media",
-    "title": "Built on ideas. Driven by strategy. Focused on impact.",
-    "lead": "Enhanc Media is a full-service strategic marketing and communications agency helping businesses, individuals and organizations build stronger brands, establish their presence and create meaningful influence.",
+    "title": "We help good names get known.",
+    "lead": "Enhanc Media is a marketing agency in Prayagraj, started in 2024. We work on digital marketing, websites, branding, PR and local business growth.",
     "art": 3
   },
   "whoWeAre": {
     "eyebrow": "Who we are",
-    "heading": "A strategic partner, not just a service provider.",
+    "heading": "One team for how people see you.",
     "paragraphs": [
-      "We bring together strategy, branding, communications, digital marketing and web development under one considered direction. That lets us look at a client’s presence as a whole, from the first impression to the final enquiry, rather than as a set of disconnected tasks.",
-      "Our clients range from startups and established companies to creators, public figures, political leaders, educational institutions and social organizations, in India and internationally. Their needs differ widely. What they share is the need to be understood clearly and represented well."
+      "Your website, your posts, your board outside and the way you answer a message all shape what people think of you. We look at them together, so they say the same thing.",
+      "We work with local businesses, companies, creators, institutions and social organizations. We also take on PR and political communication, with care for accuracy and the law."
     ]
   },
   "pillars": [
@@ -44,8 +44,8 @@
         "text": "Branding, communications, digital marketing and web development are planned together, so your presence is coherent across every touchpoint."
       },
       {
-        "title": "Breadth of audiences",
-        "text": "We work with companies, individuals, public figures, institutions and social organizations, and adapt our approach to each."
+        "title": "Close to our clients",
+        "text": "We are based in Prayagraj and happy to visit, see how you work and talk to your staff."
       },
       {
         "title": "Responsibility as standard",
@@ -55,7 +55,7 @@
   },
   "expertise": {
     "eyebrow": "Areas of expertise",
-    "heading": "Eight disciplines, one direction.",
+    "heading": "Four services, one team.",
     "link": {
       "label": "All services",
       "href": "/services"

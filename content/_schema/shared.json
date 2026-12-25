@@ -30,12 +30,7 @@
         },
         {
           "name": "primary",
-          "label": "First button",
-          "type": "link"
-        },
-        {
-          "name": "secondary",
-          "label": "Second button",
+          "label": "Button",
           "type": "link"
         }
       ]

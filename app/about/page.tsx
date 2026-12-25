@@ -68,7 +68,7 @@ export default function About() {
               <li key={s.slug} className="reveal border-b border-line sm:odd:border-r lg:border-r lg:[&:nth-child(4n)]:border-r-0">
                 <Link href={`/services/${s.slug}`} className="group block p-6 transition-colors hover:bg-paper">
                   <span className="font-heading text-lg font-semibold text-ink">{s.title}</span>
-                  <span className="mt-2 block text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold-ink opacity-70 transition-opacity group-hover:opacity-100">
+                  <span className="mt-2 block text-[0.95rem] font-semibold text-gold-ink opacity-70 transition-opacity group-hover:opacity-100">
                     {c.expertise.itemLink}
                   </span>
                 </Link>
@@ -87,7 +87,7 @@ export default function About() {
             <div className="md:col-span-6 md:col-start-7">
               <p className="eyebrow reveal text-gold-ink">{c.founder.eyebrow}</p>
               <h2 className="display reveal mt-6 text-4xl text-ink md:text-5xl">{founder.name}</h2>
-              <p className="reveal mt-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-gold-ink">{founder.role}</p>
+              <p className="reveal mt-3 text-[0.95rem] font-semibold text-gold-ink">{founder.role}</p>
               {founder.bio ? (
                 <p className="reveal mt-8 text-lg leading-relaxed text-muted">{founder.bio}</p>
               ) : (

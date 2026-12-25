@@ -30,18 +30,18 @@ export function SlideRow({ children, previous, next, label }: { children: React.
   const button = "flex h-12 w-12 items-center justify-center rounded-full border border-ink text-xl text-ink transition-colors enabled:hover:bg-ink enabled:hover:text-white disabled:opacity-30";
 
   return (
-    <div className="mt-10 md:mt-12">
+    <div className="mt-5 md:mt-12">
       <ul
         ref={row}
         onScroll={measure}
         tabIndex={more.left || more.right ? 0 : undefined}
         aria-label={label}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] sm:gap-8 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 [scrollbar-width:none] sm:gap-8 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>
       {(more.left || more.right) && (
-        <div className="mt-7 flex gap-3">
+        <div className="mt-4 flex gap-3 md:mt-7">
           <button type="button" className={button} onClick={() => slide(-1)} disabled={!more.left} aria-label={previous}>←</button>
           <button type="button" className={button} onClick={() => slide(1)} disabled={!more.right} aria-label={next}>→</button>
         </div>

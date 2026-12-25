@@ -20,7 +20,7 @@ export function Logo({
   const file = tone === "light" ? site.brand.logoOnDark : site.brand.logoOnLight;
   if (file) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={file} alt={site.name} className={`h-9 w-auto md:h-10 ${className}`} />;
+    return <img src={file} alt={site.name} className={`h-8 w-auto min-[360px]:h-9 md:h-10 lg:h-9 xl:h-10 ${className}`} />;
   }
   return (
     <span

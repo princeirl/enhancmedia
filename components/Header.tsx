@@ -189,7 +189,7 @@ export function Header({ nav, logo, text }: { nav: NavItem[]; logo: React.ReactN
             className="group hidden items-center gap-3 whitespace-nowrap bg-ink px-5 py-3 text-[0.95rem] font-semibold text-white transition-colors hover:bg-charcoal sm:inline-flex"
           >
             {text.cta.label}
-            <span className="h-px w-5 bg-gold transition-all duration-500 group-hover:w-8" aria-hidden />
+            <span className="h-px w-5 lg:max-xl:hidden bg-gold transition-all duration-500 group-hover:w-8" aria-hidden />
           </Link>
           <button
             type="button"

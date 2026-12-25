@@ -36,7 +36,7 @@ export function WorkFilter({
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} {shown.length === 1 ? "project" : "projects"}
       </p>
-      <div className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-7 md:mt-14 grid gap-x-8 gap-y-10 md:gap-y-16 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((i) => (
           <div key={i.key}>{i.node}</div>
         ))}

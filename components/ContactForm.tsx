@@ -79,15 +79,15 @@ export function ContactForm({ text: t, endpoint, turnstileSiteKey }: Props) {
 
   if (state.kind === "sent") {
     return (
-      <div role="status" className="border border-line bg-white p-8 md:p-12">
-        <h2 className="display text-3xl text-ink md:text-4xl">{t.success.heading}</h2>
+      <div role="status" className="border border-line bg-white p-5 md:p-12">
+        <h2 className="display text-2xl text-ink md:text-4xl">{t.success.heading}</h2>
         <p className="mt-5 max-w-lg leading-relaxed text-muted">
           {t.success.text}
         </p>
         <button
           type="button"
           onClick={() => setState({ kind: "idle" })}
-          className="mt-8 text-[0.95rem] font-semibold text-ink link-draw"
+          className="mt-5 md:mt-8 text-[0.95rem] font-semibold text-ink link-draw"
         >
           {t.success.again}
         </button>
@@ -162,17 +162,17 @@ export function ContactForm({ text: t, endpoint, turnstileSiteKey }: Props) {
       </div>
 
       {Object.keys(errors).length > 0 && (
-        <p role="alert" className="mt-8 border-l-2 border-[#9b2c2c] bg-[#fbf1f1] px-4 py-3 text-sm text-[#7a1f1f]">
+        <p role="alert" className="mt-5 md:mt-8 border-l-2 border-[#9b2c2c] bg-[#fbf1f1] px-4 py-3 text-sm text-[#7a1f1f]">
           {t.reviewFields}
         </p>
       )}
       {state.kind === "error" && (
-        <p role="alert" className="mt-8 border-l-2 border-[#9b2c2c] bg-[#fbf1f1] px-4 py-3 text-sm text-[#7a1f1f]">
+        <p role="alert" className="mt-5 md:mt-8 border-l-2 border-[#9b2c2c] bg-[#fbf1f1] px-4 py-3 text-sm text-[#7a1f1f]">
           {state.message}
         </p>
       )}
 
-      <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 md:mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
           disabled={sending}

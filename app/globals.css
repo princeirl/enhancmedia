@@ -27,6 +27,9 @@
   --font-sans: var(--font-inter), "Hindi", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), "Hindi", ui-sans-serif, system-ui, sans-serif;
 
+  /* The laptop layout starts a little earlier, so a phone set to "desktop site" (about 980px) gets it too. */
+  --breakpoint-lg: 60rem;
+
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

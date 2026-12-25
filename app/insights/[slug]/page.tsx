@@ -42,7 +42,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
       <Breadcrumbs items={[{ href: "/insights", label: page("insights").hero.eyebrow }, { href: `/insights/${a.slug}`, label: a.title }]} />
       <article>
         <header className="bg-paper">
-          <div className="container-x pb-16 pt-16 md:pb-20 md:pt-24">
+          <div className="container-x pb-10 pt-10 md:pb-20 md:pt-24">
             <div className="mx-auto max-w-3xl">
               <div className="flex flex-wrap items-center gap-3 text-[0.95rem] font-semibold">
                 <span className="text-gold-ink">{a.category}</span>
@@ -51,24 +51,24 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
                 <DraftMark item={a} />
               </div>
               <h1 className="display mt-7 text-[2.3rem] text-ink sm:text-5xl lg:text-[3.6rem]">{a.title}</h1>
-              <p className="mt-7 text-xl leading-relaxed text-muted">{a.excerpt}</p>
+              <p className="mt-7 text-lg md:text-xl leading-relaxed text-muted">{a.excerpt}</p>
             </div>
           </div>
         </header>
-        <div className="border-t border-line bg-white py-16 md:py-24">
+        <div className="border-t border-line bg-white py-10 md:py-24">
           <div className="container-x">
             <div className="prose-em mx-auto" dangerouslySetInnerHTML={{ __html: a.html }} />
-            <div className="mx-auto mt-16 max-w-[68ch] border-t border-line pt-8">
+            <div className="mx-auto mt-7 md:mt-16 max-w-[68ch] border-t border-line pt-8">
               <Link href={c.backLink.href} className="text-[0.95rem] font-semibold text-ink link-draw">{c.backLink.label}</Link>
             </div>
           </div>
         </div>
       </article>
       {more.length > 0 && (
-        <section className="border-t border-line bg-paper py-24">
+        <section className="border-t border-line bg-paper py-14 md:py-24">
           <div className="container-x">
-            <h2 className="display text-3xl text-ink md:text-4xl">{c.moreHeading}</h2>
-            <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
+            <h2 className="display text-2xl text-ink md:text-4xl">{c.moreHeading}</h2>
+            <div className="mt-7 md:mt-12 grid gap-x-8 gap-y-9 md:gap-y-14 md:grid-cols-3">
               {more.map((m, i) => (
                 <ArticleCard key={m.slug} article={m} index={i} />
               ))}

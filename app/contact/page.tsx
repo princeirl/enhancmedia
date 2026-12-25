@@ -23,13 +23,13 @@ export default function Contact() {
         lead={t.hero.lead}
         art={t.hero.art}
       />
-      <section className="bg-paper pb-24 md:pb-32">
-        <div className="container-x grid gap-14 pt-16 lg:grid-cols-12">
+      <section className="bg-paper pb-12 md:pb-32">
+        <div className="container-x grid gap-7 md:gap-14 pt-10 md:pt-16 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
               {c.whatsapp && (
-                <div className="mb-12 bg-ink p-7 text-white">
-                  <h2 className="font-heading text-2xl font-semibold">{t.quick.heading}</h2>
+                <div className="mb-12 bg-ink p-5 md:p-7 text-white">
+                  <h2 className="font-heading text-xl md:text-2xl font-semibold">{t.quick.heading}</h2>
                   <p className="mt-3 leading-relaxed text-mist">{t.quick.text}</p>
                   <a href={whatsappUrl!} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-gold px-7 py-3 font-semibold text-ink transition-colors hover:bg-white">{t.quick.button}</a>
                 </div>
@@ -46,7 +46,7 @@ export default function Contact() {
                       >
                         <span>
                           <span className="block text-[0.95rem] font-semibold text-muted">{ch.label}</span>
-                          <span className="mt-1 block font-heading text-lg font-medium text-ink">{ch.value}</span>
+                          <span className="mt-1 block font-heading text-base md:text-lg font-medium text-ink">{ch.value}</span>
                         </span>
                         <span className="text-gold transition-transform duration-500 group-hover:translate-x-1" aria-hidden>→</span>
                       </a>
@@ -60,7 +60,7 @@ export default function Contact() {
                 </div>
               )}
               {c.address && (
-                <div className="mt-10">
+                <div className="mt-6 md:mt-10">
                   <p className="eyebrow text-gold-ink">{t.officeLabel}</p>
                   <p className="mt-4 whitespace-pre-line leading-relaxed text-charcoal">{c.address}</p>
                 </div>

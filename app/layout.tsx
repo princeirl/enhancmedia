@@ -56,7 +56,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": `${siteUrl}/#organization`,
             name: site.name,
+            alternateName: site.otherNames,
+            ...(site.brand.logoOnLight ? { logo: `${siteUrl}${site.brand.logoOnLight}` } : {}),
             url: siteUrl,
             description: site.description,
             slogan: site.tagline,
@@ -79,9 +82,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </HideOnLocal>
         <HideOnLocal also="/contact">
           {whatsappUrl && (
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="fixed bottom-4 right-4 z-30 flex min-h-12 items-center gap-2.5 rounded-full border-2 border-white bg-[#157347] px-5 font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.3)] lg:hidden">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M4 4h16v12H10l-5 4v-4H4z" /></svg>
-              {h.whatsapp}
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={h.whatsapp} className="fixed bottom-4 right-4 z-30 flex h-[52px] min-w-[52px] items-center justify-center gap-2.5 rounded-full border-2 border-white bg-[#157347] sm:px-5 font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.3)] lg:hidden">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M4 4h16v12H10l-5 4v-4H4z" /></svg>
+              <span className="hidden sm:inline">{h.whatsapp}</span>
             </a>
           )}
         </HideOnLocal>

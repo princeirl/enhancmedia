@@ -14,6 +14,23 @@
       "required": true
     },
     {
+      "name": "otherNames",
+      "label": "Other ways the name is written",
+      "type": "list",
+      "of": {
+        "name": "p",
+        "label": "Benefit",
+        "type": "text"
+      },
+      "help": "Told to Google together with the site name. Keep to real versions of the name."
+    },
+    {
+      "name": "nameNote",
+      "label": "Note about the spelling",
+      "type": "text",
+      "help": "Shown in small text in the footer. Helps visitors and Google with the spelling. Empty hides it."
+    },
+    {
       "name": "url",
       "label": "Website address",
       "type": "url",

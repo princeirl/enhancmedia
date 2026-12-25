@@ -41,7 +41,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       <Breadcrumbs items={[{ href: "/work", label: page("work").hero.eyebrow }, { href: `/work/${p.slug}`, label: p.title }]} />
 
       <section className="bg-paper">
-        <div className="container-x pb-14 pt-16 md:pb-20 md:pt-24">
+        <div className="container-x pb-14 pt-10 md:pb-20 md:pt-24">
           <div className="flex flex-wrap items-center gap-4">
             <p className="eyebrow flex items-center gap-3 text-gold-ink">
               <span className="h-px w-8 bg-gold" aria-hidden />
@@ -50,8 +50,8 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
             <DraftMark item={p} />
           </div>
           <h1 className="display mt-7 max-w-4xl text-[2.5rem] text-ink sm:text-6xl lg:text-[4.4rem]">{p.title}</h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{p.summary}</p>
-          <dl className="mt-14 grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-5 md:mt-8 max-w-2xl text-base leading-relaxed text-muted md:text-xl">{p.summary}</p>
+          <dl className="mt-7 md:mt-14 grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {[
               [c.facts.client, p.client ?? (isPreview ? "Name pending permission" : c.facts.confidential)],
               [c.facts.industry, p.industry],
@@ -60,7 +60,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
             ].map(([k, v]) => (
               <div key={k} className="bg-paper py-5 sm:px-5 sm:first:pl-0">
                 <dt className="text-[0.95rem] font-semibold text-muted">{k}</dt>
-                <dd className="mt-2 font-heading text-lg font-medium text-ink">{v}</dd>
+                <dd className="mt-2 font-heading text-base md:text-lg font-medium text-ink">{v}</dd>
               </div>
             ))}
           </dl>
@@ -74,7 +74,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
               // eslint-disable-next-line @next/next/no-img-element
               <img src={p.cover} alt={fill(c.coverAlt, { title: p.title })} className="h-full w-full object-cover" />
             ) : (
-              <Artwork variant={2} className="h-full w-full p-10 text-white/15" />
+              <Artwork variant={2} className="h-full w-full p-6 md:p-10 text-white/15" />
             )}
             {!p.cover && isPreview && (
               <span className="absolute left-6 top-6"><PlaceholderTag>Project imagery pending</PlaceholderTag></span>
@@ -83,21 +83,21 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </div>
       </div>
 
-      <section className="bg-white py-24 md:py-32">
-        <div className="container-x space-y-16">
+      <section className="bg-white py-14 md:py-32">
+        <div className="container-x space-y-10 md:space-y-16">
           {sections.map((s, i) => (
             <div key={s.label} className="reveal grid gap-6 border-t border-line pt-8 md:grid-cols-12">
               <p className="text-[0.95rem] font-semibold text-gold-ink md:col-span-4">
                 {String(i + 1).padStart(2, "0")} — {s.label}
               </p>
-              <p className="text-lg leading-relaxed text-charcoal md:col-span-7 md:col-start-6">{s.body}</p>
+              <p className="text-base md:text-lg leading-relaxed text-charcoal md:col-span-7 md:col-start-6">{s.body}</p>
             </div>
           ))}
           <div className="reveal grid gap-6 border-t border-line pt-8 md:grid-cols-12">
             <p className="text-[0.95rem] font-semibold text-gold-ink md:col-span-4">05 — {c.sections.deliverables}</p>
             <ul className="grid gap-2 md:col-span-7 md:col-start-6 sm:grid-cols-2">
               {p.deliverables.map((d) => (
-                <li key={d} className="flex gap-3 text-lg text-charcoal">
+                <li key={d} className="flex gap-3 text-base md:text-lg text-charcoal">
                   <span className="mt-[0.7em] h-px w-3 shrink-0 bg-gold" aria-hidden />
                   {d}
                 </li>
@@ -108,7 +108,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
           {p.results ? (
             <div className="reveal grid gap-6 border-t border-ink pt-8 md:grid-cols-12">
               <p className="text-[0.95rem] font-semibold text-gold-ink md:col-span-4">06 — {c.sections.results}</p>
-              <p className="font-heading text-2xl font-medium leading-snug text-ink md:col-span-7 md:col-start-6">{p.results}</p>
+              <p className="font-heading text-xl md:text-2xl font-medium leading-snug text-ink md:col-span-7 md:col-start-6">{p.results}</p>
             </div>
           ) : (
             isDraft(p) && isPreview && (
@@ -119,7 +119,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       </section>
 
       {p.gallery.length > 0 && (
-        <section className="bg-paper py-20 md:py-28">
+        <section className="bg-paper py-12 md:py-28">
           <div className="container-x grid gap-6 md:grid-cols-2">
             {p.gallery.map((g) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -130,13 +130,13 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       )}
 
       {fallbackRelated.length > 0 && (
-        <section className="border-t border-line bg-paper py-24 md:py-32">
+        <section className="border-t border-line bg-paper py-14 md:py-32">
           <div className="container-x">
             <div className="flex items-end justify-between gap-6">
-              <h2 className="display text-3xl text-ink md:text-4xl">{c.related.heading}</h2>
+              <h2 className="display text-2xl text-ink md:text-4xl">{c.related.heading}</h2>
               <Link href={c.related.link.href} className="text-[0.95rem] font-semibold text-ink link-draw">{c.related.link.label}</Link>
             </div>
-            <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
+            <div className="mt-7 md:mt-12 grid gap-x-8 gap-y-9 md:gap-y-14 md:grid-cols-3">
               {fallbackRelated.map((r, i) => (
                 <ProjectCard key={r.slug} project={r} index={i} />
               ))}

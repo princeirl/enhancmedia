@@ -16,7 +16,7 @@ export function LegalPage({
     <>
       <Breadcrumbs items={[{ href: path, label: title }]} />
       <section className="bg-paper">
-        <div className="container-x pb-14 pt-16 md:pt-24">
+        <div className="container-x pb-14 pt-10 md:pt-24">
           <p className="eyebrow flex items-center gap-3 text-gold-ink">
             <span className="h-px w-8 bg-gold" aria-hidden />
             {shared.labels.legalEyebrow}
@@ -30,8 +30,8 @@ export function LegalPage({
           )}
         </div>
       </section>
-      <section className="border-t border-line bg-white py-16 md:py-24">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
+      <section className="border-t border-line bg-white py-10 md:py-24">
+        <div className="container-x grid gap-7 md:gap-12 lg:grid-cols-12">
           <nav aria-label={shared.labels.onThisPage} className="hidden lg:col-span-3 lg:block">
             <ol className="sticky top-32 space-y-2 text-sm text-muted">
               {sections.map((s, i) => (

@@ -17,19 +17,19 @@ export function ButtonLink({
   className?: string;
 }) {
   const base =
-    "group inline-flex items-center justify-center gap-4 text-[0.95rem] font-semibold transition-colors duration-300";
+    "group inline-flex items-center justify-center gap-3 text-[0.95rem] md:gap-4 font-semibold transition-colors duration-300";
   const styles = {
-    solid: tone === "dark" ? "bg-ink px-7 py-4 text-white hover:bg-charcoal" : "bg-white px-7 py-4 text-ink hover:bg-paper",
+    solid: tone === "dark" ? "bg-ink px-6 py-3.5 md:px-7 md:py-4 text-white hover:bg-charcoal" : "bg-white px-6 py-3.5 md:px-7 md:py-4 text-ink hover:bg-paper",
     outline:
       tone === "dark"
-        ? "border border-ink/80 px-7 py-4 text-ink hover:bg-ink hover:text-white"
-        : "border border-white/40 px-7 py-4 text-white hover:border-white hover:bg-white hover:text-ink",
+        ? "border border-ink/80 px-6 py-3.5 md:px-7 md:py-4 text-ink hover:bg-ink hover:text-white"
+        : "border border-white/40 px-6 py-3.5 md:px-7 md:py-4 text-white hover:border-white hover:bg-white hover:text-ink",
     text: tone === "dark" ? "py-2 text-ink" : "py-2 text-white",
   }[variant];
   return (
     <Link href={href} className={`${base} ${styles} ${className}`}>
       {children}
-      <span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" aria-hidden />
+      <span className={`h-px w-6 bg-gold transition-all duration-500 group-hover:w-10 ${variant === "text" ? "" : "hidden md:block"}`} aria-hidden />
     </Link>
   );
 }
@@ -66,12 +66,12 @@ export function SectionHeading({
     <div className={`reveal ${className}`}>
       {eyebrow && <Eyebrow tone={tone} index={index}>{eyebrow}</Eyebrow>}
       <H
-        className={`display mt-6 text-[2.1rem] sm:text-5xl lg:text-[3.6rem] ${tone === "light" ? "text-white" : "text-ink"}`}
+        className={`display ${eyebrow ? "mt-4 md:mt-6" : ""} text-[1.8rem] sm:text-5xl lg:text-[3.6rem] ${tone === "light" ? "text-white" : "text-ink"}`}
       >
         {title}
       </H>
       {lead && (
-        <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${tone === "light" ? "text-mist" : "text-muted"}`}>{lead}</p>
+        <p className={`mt-6 max-w-2xl text-base md:text-lg leading-relaxed ${tone === "light" ? "text-mist" : "text-muted"}`}>{lead}</p>
       )}
     </div>
   );
@@ -115,22 +115,22 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-paper">
-      <div className="container-x relative pb-20 pt-16 md:pb-28 md:pt-24">
+      <div className="container-x relative pb-10 pt-10 md:pb-28 md:pt-24">
         <div className="max-w-4xl">
           <p className="eyebrow rise-in flex items-center gap-3 text-gold-ink">
             <span className="h-px w-8 bg-gold" aria-hidden />
             {eyebrow}
           </p>
-          <h1 className="display rise-in mt-7 text-[2.5rem] text-ink sm:text-6xl lg:text-[4.6rem]" style={{ ["--d" as string]: "80ms" }}>
+          <h1 className="display rise-in mt-7 text-[2.15rem] text-ink sm:text-6xl lg:text-[4.6rem]" style={{ ["--d" as string]: "80ms" }}>
             {title}
           </h1>
           {lead && (
-            <p className="rise-in mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl" style={{ ["--d" as string]: "160ms" }}>
+            <p className="rise-in mt-5 md:mt-8 max-w-2xl text-base leading-relaxed text-muted md:text-xl" style={{ ["--d" as string]: "160ms" }}>
               {lead}
             </p>
           )}
           {children && (
-            <div className="rise-in mt-10" style={{ ["--d" as string]: "240ms" }}>
+            <div className="rise-in mt-6 md:mt-10" style={{ ["--d" as string]: "240ms" }}>
               {children}
             </div>
           )}
@@ -144,10 +144,10 @@ export function PageHero({
 export function CtaBand({ title = shared.cta.title, text = shared.cta.text, primary = shared.cta.primary }: { title?: string; text?: string; primary?: { label: string; href: string } }) {
   return (
     <section className="relative overflow-hidden bg-ink text-white">
-      <div className="container-x relative py-24 text-center md:py-36">
+      <div className="container-x relative py-14 text-center md:py-36">
         <div className="reveal mx-auto max-w-4xl">
-          <h2 className="display text-[2.3rem] sm:text-5xl lg:text-[4rem]">{title}</h2>
-          <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-mist">{text}</p>
+          <h2 className="display text-[1.9rem] sm:text-5xl lg:text-[4rem]">{title}</h2>
+          <p className="mx-auto mt-7 max-w-xl text-base md:text-lg leading-relaxed text-mist">{text}</p>
           <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink href={primary.href} tone="light">
               {primary.label}
@@ -232,7 +232,7 @@ export function Portrait({ person, className = "" }: { person: Person; className
         <img
           src={person.photo}
           alt={`${person.name}, ${person.role}`}
-          className="h-full w-full object-cover grayscale-[15%] transition-transform duration-700 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-top grayscale-[15%] transition-transform duration-700 group-hover:scale-[1.03]"
           loading="lazy"
         />
       ) : (
@@ -254,7 +254,7 @@ export function Portrait({ person, className = "" }: { person: Person; className
 export function Avatar({ person, className = "" }: { person: Person; className?: string }) {
   const src = person.avatar ?? person.photo;
   return (
-    <span className={`flex aspect-square items-center justify-center overflow-hidden rounded-full bg-[#e4e1da] font-heading text-3xl font-semibold text-gold-ink ${className}`}>
+    <span className={`flex aspect-square items-center justify-center overflow-hidden rounded-full bg-[#e4e1da] font-heading text-2xl md:text-3xl font-semibold text-gold-ink ${className}`}>
       {src ? (
         <img src={src} alt={`${person.name}, ${person.role}`} width={480} height={480} className="h-full w-full object-cover object-top" loading="lazy" draggable={false} />
       ) : (
@@ -279,7 +279,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               loading="lazy"
             />
           ) : (
-            <Artwork variant={index + 1} className="h-full w-full p-8 text-white/15 transition-transform duration-[900ms] group-hover:scale-[1.04]" />
+            <Artwork variant={index + 1} className="h-full w-full p-5 md:p-8 text-white/15 transition-transform duration-[900ms] group-hover:scale-[1.04]" />
           )}
           {isDraft(project) && isPreview && (
             <span className="absolute left-4 top-4">
@@ -290,7 +290,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
         <div className="mt-5 flex items-start justify-between gap-4">
           <div>
             <p className="eyebrow text-gold-ink">{project.category}</p>
-            <h3 className="mt-2 font-heading text-xl font-semibold text-ink">{project.title}</h3>
+            <h3 className="mt-2 font-heading text-lg md:text-xl font-semibold text-ink">{project.title}</h3>
             <p className="mt-1 text-sm text-muted">{project.client ?? project.industry}</p>
           </div>
           <span className="mt-6 text-[0.95rem] font-semibold text-ink link-draw">{shared.labels.viewCaseStudy}</span>
@@ -325,7 +325,7 @@ export function ArticleCard({ article, index = 0 }: { article: Article; index?: 
             {formatDate(article.date)}
           </time>
         </div>
-        <h3 className="mt-3 font-heading text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-gold-ink">
+        <h3 className="mt-3 font-heading text-lg md:text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-gold-ink">
           {article.title}
         </h3>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{article.excerpt}</p>
@@ -340,9 +340,9 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
     <div className="divide-y divide-line border-y border-line">
       {items.map((f) => (
         <details key={f.q} className="group">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 font-heading text-lg font-medium text-ink md:text-xl">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-4 md:py-6 font-heading text-base font-medium text-ink md:text-xl">
             {f.q}
-            <span className="mt-1 text-xl leading-none text-gold transition-transform duration-300 group-open:rotate-45" aria-hidden>
+            <span className="mt-1 text-lg md:text-xl leading-none text-gold transition-transform duration-300 group-open:rotate-45" aria-hidden>
               +
             </span>
           </summary>

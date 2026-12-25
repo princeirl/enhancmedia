@@ -16,18 +16,18 @@ export default function Leadership() {
         lead={c.hero.lead}
         art={c.hero.art}
       />
-      <section className="bg-white py-14 md:py-28">
+      <section className="bg-white py-9 md:py-28">
         <div className="container-x">
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-3">
+          <ul className="grid gap-y-7 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-3">
             {people.map((p, i) => (
-              <li key={p.slug} className="reveal group" style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
-                <Avatar person={p} className="w-28 sm:w-40" />
-                <div className="mt-5">
+              <li key={p.slug} className="reveal group max-sm:flex max-sm:gap-4" style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
+                <Avatar person={p} className="w-20 shrink-0 self-start sm:w-40" />
+                <div className="sm:mt-5">
                   <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                     <h2 className="font-heading text-lg font-semibold text-ink sm:text-2xl">{p.name}</h2>
                     <DraftMark item={p} />
                   </div>
-                  <p className="mt-2 text-[0.95rem] font-semibold text-gold-ink">{p.role}</p>
+                  <p className="mt-0.5 text-[0.95rem] font-semibold text-gold-ink sm:mt-2">{p.role}</p>
                   {(p.summary || p.bio) && (
                     <p className="mt-2 text-[0.95rem] leading-relaxed text-muted sm:mt-4 sm:text-base">{p.summary ?? p.bio}</p>
                   )}

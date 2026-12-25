@@ -139,6 +139,7 @@ export function legal(name: "privacy-policy" | "terms"): LegalDoc {
 export type Service = {
   slug: string;
   title: string;
+  seoTitle?: string | null;
   short: string;
   headline: string;
   intro: string;
@@ -156,6 +157,7 @@ export const getService = (slug: string) => services.find((s) => s.slug === slug
 export type Industry = {
   slug: string;
   title: string;
+  seoTitle?: string | null;
   short: string;
   headline: string;
   understanding: string;

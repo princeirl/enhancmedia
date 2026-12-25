@@ -2,6 +2,7 @@
   {
     "slug": "local-businesses",
     "title": "Local Businesses",
+    "seoTitle": "Marketing for Local Businesses in Prayagraj",
     "short": "Cafes, restaurants, schools, coaching institutes, hospitals, clinics, salons, gyms and shops.",
     "headline": "Be easy to find, and worth coming back to.",
     "understanding": "A local business lives on repeat visits, referrals and enquiries from its own area. Owners are usually busy running the place, so marketing has to be simple, useful to staff and clearly connected to people walking through the door.",
@@ -35,6 +36,7 @@
   {
     "slug": "companies-startups",
     "title": "Companies & Startups",
+    "seoTitle": null,
     "short": "New ventures and established companies that want to be taken seriously and grow.",
     "headline": "A credible brand and a clear path to growth, from the outset.",
     "understanding": "Early-stage and growing businesses compete for attention against larger, better-known names, usually with less time and fewer resources. What they need is focus: a clear position, a credible identity and marketing that produces enquiries rather than activity for its own sake.",
@@ -68,6 +70,7 @@
   {
     "slug": "creators-public-figures",
     "title": "Creators & Public Figures",
+    "seoTitle": null,
     "short": "Creators, professionals and public figures whose name is their brand.",
     "headline": "Be known for the right things.",
     "understanding": "When your name is your work, everything you post, say and appear in shapes how people see you. Growing an audience takes consistency. Keeping its trust takes judgement, and respect for your privacy.",
@@ -101,6 +104,7 @@
   {
     "slug": "political-leaders",
     "title": "Political Leaders & Parties",
+    "seoTitle": "Political Campaign Marketing in Prayagraj",
     "short": "Candidates, elected leaders and parties that need clear, lawful public communication.",
     "headline": "Communicating positions and public work clearly, and within the law.",
     "understanding": "Political leaders and organizations must explain their positions, record and plans to large and varied constituencies, often under time pressure and close scrutiny. Effective communication here must also be accurate, transparent and fully compliant with the law.",
@@ -134,6 +138,7 @@
   {
     "slug": "institutions-ngos",
     "title": "Institutions & NGOs",
+    "seoTitle": null,
     "short": "Colleges, universities, trusts and social organizations that depend on public trust.",
     "headline": "Help good work reach the people who can support it.",
     "understanding": "Institutions and social organizations answer to many people at once: students and families, donors, partners, staff and the public. What they say must be clear, accurate and easy to find, often with a small team.",

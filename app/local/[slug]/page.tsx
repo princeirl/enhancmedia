@@ -16,8 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const b = getLocalBusiness((await params).slug);
   if (!b) return { title: "Not found", robots: { index: false } };
   return {
-    ...pageMeta({ title: b.name, description: `${b.tagline}. ${b.intro}`, path: `/local/${b.slug}` }),
-    title: b.name,
+    ...pageMeta({ title: b.name, description: `${b.tagline}. ${b.intro}`, path: `/local/${b.slug}`, image: `/local/${b.slug}/card.png`, imageAlt: b.name, exactTitle: true }),
     robots: b.showInGoogle && !isPreview ? undefined : { index: false },
   };
 }

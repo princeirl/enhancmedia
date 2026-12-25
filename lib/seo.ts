@@ -12,6 +12,9 @@ export function pageMeta({
   type = "website",
   languages = false,
   locale = "en_IN",
+  image = shareImage,
+  imageAlt = site.name,
+  exactTitle = false,
 }: {
   title?: string | null;
   description: string;
@@ -20,8 +23,12 @@ export function pageMeta({
   /** Set on the home page and its Hindi version, which point to each other. */
   languages?: boolean;
   locale?: string;
+  image?: string;
+  imageAlt?: string;
+  /** Leaves the site name off, for pages that carry a business's own identity. */
+  exactTitle?: boolean;
 }): Metadata {
-  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+  const fullTitle = title && exactTitle ? title : title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
   return {
     title: fullTitle,
     description,
@@ -30,12 +37,12 @@ export function pageMeta({
       title: fullTitle,
       description,
       url: `${siteUrl}${path}`,
-      siteName: site.name,
+      siteName: exactTitle && title ? title : site.name,
       type,
       locale,
-      images: [{ url: shareImage, width: 1200, height: 630, alt: site.name }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [shareImage] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image] },
     robots: isPreview ? { index: false, follow: false } : undefined,
   };
 }

@@ -2,32 +2,32 @@
   "cta": {
     "eyebrow": "Let’s talk",
     "title": "What do you want to be known for?",
-    "text": "Tell us about your business or your work. We will reply with an honest view of what would help.",
+    "text": "Give us 15 minutes. We will visit you in Prayagraj, or call if you are elsewhere, look at what you do now and tell you honestly what would help. It is free.",
     "primary": {
-      "label": "Let’s talk",
-      "href": "/contact"
+      "label": "Book a free visit",
+      "href": "https://wa.me/919580390260?text=Hi%2C%20I%20would%20like%20a%20free%2015-minute%20visit.%20My%20business%20is%20"
     }
   },
   "approach": [
     {
-      "title": "Discover",
-      "text": "We begin by understanding you — your objectives, your audience, your market and the challenges in front of you."
+      "title": "Listen",
+      "text": "We ask what you do, who your customers are and what you want more of."
     },
     {
-      "title": "Strategize",
-      "text": "We develop a strategy grounded in that research, with clear priorities and agreed measures of progress."
+      "title": "Plan",
+      "text": "We agree one clear goal, the work it needs and how we will measure it."
     },
     {
-      "title": "Create",
-      "text": "We develop the creative concepts, communication and campaign assets that bring the strategy to life."
+      "title": "Make",
+      "text": "We prepare the design, content or website and show you before it goes out."
     },
     {
-      "title": "Execute",
-      "text": "We implement across the platforms and channels that matter, to an agreed plan and standard."
+      "title": "Run",
+      "text": "We put it live and look after it, on the dates we agreed."
     },
     {
-      "title": "Optimize",
-      "text": "We evaluate performance honestly and improve execution based on what the results show."
+      "title": "Report",
+      "text": "Every month we show you what came in and what we will change next."
     }
   ],
   "principles": [

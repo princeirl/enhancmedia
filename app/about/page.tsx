@@ -67,7 +67,7 @@ export default function About() {
               <li key={s.slug} className="reveal border-b border-line sm:odd:border-r lg:border-r lg:[&:nth-child(4n)]:border-r-0">
                 <Link href={`/services/${s.slug}`} className="group block py-3.5 transition-colors md:p-6 hover:bg-paper">
                   <span className="font-heading text-base md:text-lg font-semibold text-ink">{s.title}</span>
-                  <span className="mt-2 block text-[0.95rem] font-semibold text-gold-ink opacity-70 transition-opacity group-hover:opacity-100">
+                  <span className="mt-2 block text-[0.95rem] font-semibold text-gold-ink">
                     {c.expertise.itemLink}
                   </span>
                 </Link>
@@ -86,7 +86,9 @@ export default function About() {
             <div className="md:col-span-6 md:col-start-7">
               <p className="eyebrow reveal text-gold-ink">{c.founder.eyebrow}</p>
               <h2 className="display reveal mt-6 text-[1.75rem] text-ink md:text-5xl">{founder.name}</h2>
-              <p className="reveal mt-3 text-[0.95rem] font-semibold text-gold-ink">{founder.role}</p>
+              {founder.role !== c.founder.eyebrow && (
+                <p className="reveal mt-3 text-[0.95rem] font-semibold text-gold-ink">{founder.role}</p>
+              )}
               {founder.bio ? (
                 <p className="reveal mt-5 md:mt-8 text-base md:text-lg leading-relaxed text-muted">{founder.bio}</p>
               ) : (

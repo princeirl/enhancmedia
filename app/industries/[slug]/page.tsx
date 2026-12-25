@@ -16,7 +16,7 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }) {
   const ind = getIndustry((await params).slug);
   if (!ind) return {};
-  return pageMeta({ title: ind.title, description: ind.short, path: `/industries/${ind.slug}` });
+  return pageMeta({ title: ind.seoTitle ?? ind.title, description: ind.short, path: `/industries/${ind.slug}` });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<Params> }) {

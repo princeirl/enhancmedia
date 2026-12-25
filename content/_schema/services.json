@@ -27,6 +27,13 @@
         "required": true
       },
       {
+        "name": "seoTitle",
+        "label": "Title in Google",
+        "type": "text",
+        "nullable": true,
+        "help": "Shown in search results and the browser tab. Empty uses the title above."
+      },
+      {
         "name": "short",
         "label": "Short description",
         "type": "textarea",

@@ -7,7 +7,7 @@ import type { LocalText } from "@/lib/content";
 // Everything stays in the visitor's browser and is gone when the page closes.
 
 type Text = LocalText["demo"];
-export type Member = { name: string; phone: string; day: number; month: number; code: string; bill: number; isNew?: boolean };
+export type Member = { name: string; phone: string; day: number; month: number; code: string; bill: number; isNew?: boolean; noPermission?: boolean };
 type Shared = { business: string; members: Member[]; setMembers: (m: Member[]) => void };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -47,9 +47,11 @@ export function DemoForm({ business, members, setMembers, onOwner, t, button }: 
     if (!name) return fail("name", t.errName);
     if (!/^[6-9]\d{9}$/.test(phone)) return fail("phone", t.errPhone);
     if (!day || month < 0 || new Date(2024, month, day).getMonth() !== month) return fail("day", t.errBirthday);
-    if (!get("consent").checked || !get("adult").checked) return fail("consent", t.errConsent);
+    // Like the real Google Form: one tick is enough to join, both are needed to get messages.
+    const ticks = [get("consent").checked, get("adult").checked];
+    if (!ticks.includes(true)) return fail("consent", t.errConsent);
     if (members.some((m) => m.phone === phone)) return fail("phone", t.errRepeat);
-    const m: Member = { name, phone, day, month, code: codeFor(phone), bill: 0, isNew: true };
+    const m: Member = { name, phone, day, month, code: codeFor(phone), bill: 0, isNew: true, noPermission: ticks.includes(false) };
     setMembers([...members, m]);
     setError("");
     setJoined(m);
@@ -59,7 +61,7 @@ export function DemoForm({ business, members, setMembers, onOwner, t, button }: 
     return (
       <div className="lb-ticket" ref={ticket} role="status">
         <h3>{fill(t.joined, { name: firstName(joined.name) })}</h3>
-        <p>{t.codeNote}</p>
+        <p>{joined.noPermission ? t.noPermissionNote : t.codeNote}</p>
         <div className="lb-actions"><button type="button" className="solid" onClick={onOwner}>{t.seeOwner}</button><button type="button" onClick={() => setJoined(null)}>{t.another}</button></div>
       </div>
     );
@@ -97,7 +99,7 @@ export function OwnerView({ business, members, setMembers, t, party }: Shared & 
   const [sent, setSent] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState<Record<string, string>>({});
   const [note, setNote] = useState(t.redeemHint);
-  const due = members.flatMap((m) => { const p = m.bill ? null : plan(m, business, t); return p ? [{ m, p }] : []; });
+  const due = members.flatMap((m) => { const p = m.bill || m.noPermission ? null : plan(m, business, t); return p ? [{ m, p }] : []; });
   due.sort((a, b) => Number(!!b.m.isNew) - Number(!!a.m.isNew));
   const used = members.filter((m) => m.bill);
   // Sample results for the two monthly offers.
@@ -117,7 +119,7 @@ export function OwnerView({ business, members, setMembers, t, party }: Shared & 
     const get = (id: string) => (f.elements.namedItem(id) as HTMLInputElement).value;
     let code = get("code").toUpperCase().replace(/\s/g, "");
     if (/^\d{4}$/.test(code)) code = `BD${code}`;
-    const m = members.find((x) => x.code === code);
+    const m = members.find((x) => x.code === code && !x.noPermission);
     const bill = Math.round(Number(get("bill").replace(/[^\d.]/g, "")));
     if (!m) return setNote(t.badCode);
     if (m.bill) return setNote(t.usedCode);
@@ -129,7 +131,7 @@ export function OwnerView({ business, members, setMembers, t, party }: Shared & 
 
   return (
     <>
-      <section className="lb-band lb-deep"><div className="lb-in"><h1>{t.ownerHeading}</h1><p>{show(today())} {today().getFullYear()}, {business}</p>
+      <section className="lb-band lb-deep"><div className="lb-in"><h1>{t.ownerHeading}</h1><p>{show(today())} {today().getFullYear()}, {business}</p><p>{t.sheetNote}</p>
         <div className="lb-figs">{figures.map(([n, l]) => <div key={l}><b>{n}</b>{l}</div>)}</div></div></section>
       <section className="lb-band"><div className="lb-in"><h2>{t.messagesHeading}</h2><p className="lb-note">{t.messagesNote}</p>
         <div className="lb-msgs">{due.map(({ m, p }) => (
@@ -159,7 +161,7 @@ export function OwnerView({ business, members, setMembers, t, party }: Shared & 
         <table><thead><tr><th>{t.colName}</th><th>{t.colPhone}</th><th>{t.colBirthday}</th><th>{t.colCode}</th></tr></thead>
           <tbody>{[...members].reverse().map((m) => (
             <tr key={m.code}><td data-l={t.colName}><b>{m.name}</b></td><td data-l={t.colPhone}>{m.phone}</td><td data-l={t.colBirthday}>{m.day} {MONTHS[m.month]}</td>
-              <td data-l={t.colCode}>{m.code}{m.bill ? ` (₹${rupees(m.bill)})` : ""}</td></tr>))}</tbody></table></div></section>
+              <td data-l={t.colCode}>{m.noPermission ? t.noPermission : m.code}{m.bill ? ` (₹${rupees(m.bill)})` : ""}</td></tr>))}</tbody></table></div></section>
     </>
   );
 }

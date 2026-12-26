@@ -1,7 +1,7 @@
 ---
 title: "Privacy Policy"
 description: "How Enhanc Media collects, uses and protects personal information submitted through this website."
-updated: "25 December 2026"
+updated: "26 December 2026"
 ---
 
 ## Who we are
@@ -32,7 +32,9 @@ We build and host pages for local businesses, such as cafes, which customers ope
 - They are used to send the birthday and offer messages you agreed to, and to record the offers you use.
 - They are not published on this website, sold, or passed to other businesses.
 - You can stop messages at any time by replying STOP, and you can ask the business or us to correct or delete your details.
-- If you are under 18, please ask a parent or guardian to fill in the form.
+- Messages are sent only to people who have agreed to them and confirmed that they are over 18.
+
+If you ask about a party from one of these pages, your enquiry is not saved on this website. It opens in your own WhatsApp, and you choose whether to send it to the business.
 
 These forms may be provided by Google Forms, and messages are sent through WhatsApp. Their own privacy policies also apply.
 

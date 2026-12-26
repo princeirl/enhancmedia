@@ -617,6 +617,21 @@
           "name": "offer2Code",
           "label": "Offer 2 code",
           "type": "text"
+        },
+        {
+          "name": "noPermissionNote",
+          "label": "After joining without both ticks",
+          "type": "text"
+        },
+        {
+          "name": "noPermission",
+          "label": "List: no permission",
+          "type": "text"
+        },
+        {
+          "name": "sheetNote",
+          "label": "Owner view: real sheet note",
+          "type": "text"
         }
       ]
     }

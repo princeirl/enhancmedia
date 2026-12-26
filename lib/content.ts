@@ -189,6 +189,7 @@ export type LocalBusiness = {
   menu: { name: string; items: LocalItem[] }[];
   menuNote: string | null;
   offer: { title: string; points: string[]; formUrl: string | null };
+  party: { name: string; people: string; price: string; includes: string[] }[];
   showClub: boolean;
   showInGoogle: boolean;
   demo: boolean;

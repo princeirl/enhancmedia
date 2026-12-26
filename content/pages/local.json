@@ -8,6 +8,41 @@
   "clubHeading": "Birthday Club",
   "joinButton": "Birthday Club join karein",
   "joinNote": "Yeh button Google Form kholega. Aapki details sirf isi business ke liye use hongi.",
+  "party": {
+    "heading": "Party yahan kijiye",
+    "intro": "Birthday, farewell ya kitty party. Package chuniye aur date poochhiye.",
+    "button": "WhatsApp par date poochhein",
+    "introButton": "Party packages dekhein",
+    "packageLabel": "Package chunein",
+    "upTo": "{people} log tak",
+    "dateLabel": "Kis din?",
+    "timeLabel": "Kis samay?",
+    "peopleLabel": "Kitne log?",
+    "occasionLabel": "Kya mauka hai?",
+    "nameLabel": "Aapka naam",
+    "note": "Zyada log hon toh bhi poochhiye. Booking tab pakki hogi jab yahan se WhatsApp par haan aayegi.",
+    "errDate": "Kal ya uske baad ki date chunein.",
+    "errPeople": "Kitne log aayenge, number likhein.",
+    "errName": "Apna naam likhein.",
+    "demoDone": "Cafe ke WhatsApp par yeh message pahunchega",
+    "seeOwner": "Owner ko kya dikhega?",
+    "again": "Phir se bharein",
+    "ownerHeading": "Party enquiries",
+    "ownerNote": "Har enquiry seedha cafe ke WhatsApp par aati hai. Cafe date check karke haan bolta hai aur advance apne UPI par leta hai.",
+    "message": "Namaste {business}! Party ke liye poochhna hai.\nPackage: {package} (₹{price})\nMauka: {occasion}\nDate: {date}, {time}\nLog: {people}\nNaam: {name}\nKya yeh date khali hai?",
+    "occasions": [
+      "Birthday",
+      "Farewell",
+      "Kitty party",
+      "Office party",
+      "Kuch aur"
+    ],
+    "times": [
+      "Dopahar",
+      "Shaam",
+      "Raat"
+    ]
+  },
   "visitHeading": "Yahan aaiye",
   "addressLabel": "Pata",
   "hoursLabel": "Samay",
@@ -26,7 +61,9 @@
     "offer": "Scan karke Birthday Club join karein",
     "print": "Print",
     "download": "Download PNG",
-    "help": "Print one copy and scan it with two or three phones before printing more."
+    "help": "Print one copy and scan it with two or three phones before printing more.",
+    "party": "Scan karke party ki date poochhiye",
+    "partyFrom": "Party packages ₹{price} se"
   },
   "demo": {
     "bar": "Demo: business, menu aur customers kalpanik hain",
@@ -60,8 +97,8 @@
     "whyNew": "Naya customer. Yeh message {date} ko jayega",
     "whySoon": "Birthday {days} din baad",
     "whyToday": "Aaj birthday hai",
-    "msgSoon": "Hi {name}! Your birthday is on {date}. {business} has a free dessert for you. Your code: {code}. Just show this message at the counter. To stop these messages, reply STOP.",
-    "msgToday": "Hi {name}! Your birthday is on {date}. {business} has a free dessert for you. Your code: {code}. Just show this message at the counter. To stop these messages, reply STOP.",
+    "msgSoon": "Hi {name}! Your birthday is on {date}. {business} has a free dessert for you. Your code: {code}. Just show this message at the counter. Coming with 8 or more friends? Ask us for a party package. To stop these messages, reply STOP.",
+    "msgToday": "Hi {name}! Your birthday is on {date}. {business} has a free dessert for you. Your code: {code}. Just show this message at the counter. Coming with 8 or more friends? Ask us for a party package. To stop these messages, reply STOP.",
     "openWhatsapp": "WhatsApp mein kholein",
     "copy": "Copy",
     "copied": "Copy ho gaya",

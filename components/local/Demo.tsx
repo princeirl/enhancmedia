@@ -93,7 +93,7 @@ function plan(m: Member, business: string, t: Text): { why: string; text: string
   return null;
 }
 
-export function OwnerView({ business, members, setMembers, t }: Shared & { t: Text }) {
+export function OwnerView({ business, members, setMembers, t, party }: Shared & { t: Text; party: { heading: string; note: string; messages: string[] } | null }) {
   const [sent, setSent] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState<Record<string, string>>({});
   const [note, setNote] = useState(t.redeemHint);
@@ -141,6 +141,10 @@ export function OwnerView({ business, members, setMembers, t }: Shared & { t: Te
               <button type="button" aria-pressed={!!sent[m.code]} onClick={() => setSent({ ...sent, [m.code]: !sent[m.code] })}>{sent[m.code] ? `${t.sent} ✓` : t.notSent}</button>
             </div>
           </article>))}</div></div></section>
+      {party && (
+        <section className="lb-band lb-line"><div className="lb-in"><h2>{party.heading}</h2><p className="lb-note">{party.note}</p>
+          <div className="lb-msgs">{party.messages.map((m, i) => <article key={party.messages.length - i} data-new={i < party.messages.length - 1 || undefined}><q>{m}</q></article>)}</div></div></section>
+      )}
       <section className="lb-band lb-intro"><div className="lb-in block"><h2>{t.redeemHeading}</h2>
         <form className="lb-redeem" onSubmit={redeem} noValidate>
           <div><label htmlFor="lb-code">{t.codeLabel}</label><input id="lb-code" name="code" autoComplete="off" /></div>

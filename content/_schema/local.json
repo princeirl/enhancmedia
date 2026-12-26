@@ -249,6 +249,50 @@
         ]
       },
       {
+        "name": "party",
+        "label": "Party packages",
+        "type": "list",
+        "itemTitle": "name",
+        "help": "Shown only when at least one package is added and the WhatsApp number is filled. Enquiries go to that number.",
+        "of": {
+          "name": "package",
+          "label": "Package",
+          "type": "object",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Package name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "people",
+              "label": "Number of people",
+              "type": "text",
+              "required": true,
+              "help": "Only the number, e.g. 10."
+            },
+            {
+              "name": "price",
+              "label": "Price in rupees",
+              "type": "text",
+              "required": true,
+              "help": "Only the number, e.g. 3,999."
+            },
+            {
+              "name": "includes",
+              "label": "What is included",
+              "type": "list",
+              "of": {
+                "name": "line",
+                "label": "Line",
+                "type": "text"
+              }
+            }
+          ]
+        }
+      },
+      {
         "name": "showClub",
         "label": "Show the Food Club link",
         "type": "boolean",

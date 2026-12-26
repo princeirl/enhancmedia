@@ -137,6 +137,38 @@
       ],
       "formUrl": null
     },
+    "party": [
+      {
+        "name": "Chhoti party",
+        "people": "10",
+        "price": "3,999",
+        "includes": [
+          "Cold coffee, grilled sandwich aur gulab jamun",
+          "Saji hui table",
+          "Cake aap laaiye, plate hum denge"
+        ]
+      },
+      {
+        "name": "Birthday party",
+        "people": "15",
+        "price": "6,499",
+        "includes": [
+          "Cold coffee, grilled sandwich aur brownie with ice cream",
+          "Balloon decoration aur cake table",
+          "2 ghante ke liye reserved jagah"
+        ]
+      },
+      {
+        "name": "Bada group",
+        "people": "25",
+        "price": "11,999",
+        "includes": [
+          "Cold coffee, sandwich, paneer pakoda aur gulab jamun",
+          "Balloon decoration aur cake table",
+          "3 ghante ke liye reserved jagah"
+        ]
+      }
+    ],
     "showClub": false,
     "showInGoogle": false,
     "demo": true
@@ -167,6 +199,7 @@
       ],
       "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeEVZhJCJtEeP9NLjbpMcJwgiZUKMBIvoDkDnyjc0_LaO4WOg/viewform"
     },
+    "party": [],
     "showClub": false,
     "showInGoogle": false,
     "demo": false

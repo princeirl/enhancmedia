@@ -146,6 +146,12 @@
       "type": "object",
       "fields": [
         {
+          "name": "show",
+          "label": "Show this section",
+          "type": "boolean",
+          "help": "Off: the cafe demo is not shown on the home page."
+        },
+        {
           "name": "heading",
           "label": "Heading",
           "type": "text",

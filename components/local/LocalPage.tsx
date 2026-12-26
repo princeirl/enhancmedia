@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LocalBusiness, LocalText } from "@/lib/content";
 import { DemoForm, OwnerView, sampleMembers, type Member } from "./Demo";
+import { Party, sampleParty } from "./Party";
 import { Sign } from "./Sign";
 
 const digits = (s: string) => s.replace(/\D/g, "");
@@ -11,6 +12,7 @@ export function LocalPage({ b, t }: { b: LocalBusiness; t: LocalText }) {
   const [owner, setOwner] = useState(false);
   const [cat, setCat] = useState<string | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
+  const [parties, setParties] = useState<string[]>([]);
   const first = useRef(true);
 
   // Sample dates are relative to today, so they are made in the browser, not at build time.
@@ -21,6 +23,7 @@ export function LocalPage({ b, t }: { b: LocalBusiness; t: LocalText }) {
   }, [owner]);
 
   const hasClub = b.demo || !!b.offer.formUrl;
+  const hasParty = b.party.length > 0 && (b.demo || !!b.whatsapp);
   const foods: Record<string, string> = { veg: t.vegLabel, egg: t.eggLabel, nonveg: t.nonvegLabel };
   const visit = b.address || b.hours || b.phone || b.whatsapp || b.mapUrl;
 
@@ -36,7 +39,7 @@ export function LocalPage({ b, t }: { b: LocalBusiness; t: LocalText }) {
         </div>
       )}
       {owner ? (
-        <OwnerView business={b.name} members={members} setMembers={setMembers} t={t.demo} />
+        <OwnerView business={b.name} members={members} setMembers={setMembers} t={t.demo} party={hasParty ? { heading: t.party.ownerHeading, note: t.party.ownerNote, messages: [...parties, sampleParty(b, t.party)] } : null} />
       ) : (
         <>
           {b.cover ? <img className="lb-cover" src={b.cover} alt={b.name} /> : <Sign b={b} />}
@@ -48,7 +51,12 @@ export function LocalPage({ b, t }: { b: LocalBusiness; t: LocalText }) {
                 <h1>{b.tagline}</h1>
                 <p>{b.intro}</p>
               </div>
-              {hasClub && <a className="btn solid" href="#club">{b.offer.title}</a>}
+              {(hasClub || hasParty) && (
+                <div className="lb-actions">
+                  {hasClub && <a className="btn solid" href="#club">{b.offer.title}</a>}
+                  {hasParty && <a className="btn" href="#party">{t.party.introButton}</a>}
+                </div>
+              )}
             </div>
           </section>
 
@@ -81,6 +89,8 @@ export function LocalPage({ b, t }: { b: LocalBusiness; t: LocalText }) {
               </div>
             </section>
           )}
+
+          {hasParty && <Party b={b} t={t.party} onDemo={(m) => setParties([m, ...parties])} onOwner={() => setOwner(true)} />}
 
           {hasClub && (
             <section className="lb-club lb-band" id="club">

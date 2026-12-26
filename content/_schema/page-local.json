@@ -55,6 +55,141 @@
       "type": "textarea"
     },
     {
+      "name": "party",
+      "label": "Party booking",
+      "type": "object",
+      "fields": [
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "name": "button",
+          "label": "Button",
+          "type": "text"
+        },
+        {
+          "name": "introButton",
+          "label": "Button at the top",
+          "type": "text"
+        },
+        {
+          "name": "packageLabel",
+          "label": "Package label",
+          "type": "text"
+        },
+        {
+          "name": "upTo",
+          "label": "People line",
+          "type": "text",
+          "help": "Placeholders: {people}"
+        },
+        {
+          "name": "dateLabel",
+          "label": "Date label",
+          "type": "text"
+        },
+        {
+          "name": "timeLabel",
+          "label": "Time label",
+          "type": "text"
+        },
+        {
+          "name": "peopleLabel",
+          "label": "People label",
+          "type": "text"
+        },
+        {
+          "name": "occasionLabel",
+          "label": "Occasion label",
+          "type": "text"
+        },
+        {
+          "name": "nameLabel",
+          "label": "Name label",
+          "type": "text"
+        },
+        {
+          "name": "note",
+          "label": "Note",
+          "type": "textarea"
+        },
+        {
+          "name": "errDate",
+          "label": "Date error",
+          "type": "text"
+        },
+        {
+          "name": "errPeople",
+          "label": "People error",
+          "type": "text"
+        },
+        {
+          "name": "errName",
+          "label": "Name error",
+          "type": "text"
+        },
+        {
+          "name": "demoDone",
+          "label": "Demo: after sending",
+          "type": "text"
+        },
+        {
+          "name": "seeOwner",
+          "label": "Demo: owner button",
+          "type": "text"
+        },
+        {
+          "name": "again",
+          "label": "Demo: again",
+          "type": "text"
+        },
+        {
+          "name": "ownerHeading",
+          "label": "Demo: owner heading",
+          "type": "text"
+        },
+        {
+          "name": "ownerNote",
+          "label": "Demo: owner note",
+          "type": "textarea"
+        },
+        {
+          "name": "message",
+          "label": "WhatsApp enquiry",
+          "type": "textarea",
+          "help": "Placeholders: {business} {package} {price} {occasion} {date} {time} {people} {name}"
+        },
+        {
+          "name": "occasions",
+          "label": "Occasions",
+          "type": "list",
+          "of": {
+            "name": "x",
+            "label": "Occasion",
+            "type": "text"
+          }
+        },
+        {
+          "name": "times",
+          "label": "Times",
+          "type": "list",
+          "of": {
+            "name": "x",
+            "label": "Time",
+            "type": "text"
+          },
+          "help": "Keep at least two."
+        }
+      ]
+    },
+    {
       "name": "visitHeading",
       "label": "Visit heading",
       "type": "text"
@@ -147,6 +282,17 @@
           "name": "help",
           "label": "Help",
           "type": "textarea"
+        },
+        {
+          "name": "party",
+          "label": "Party card: scan line",
+          "type": "text"
+        },
+        {
+          "name": "partyFrom",
+          "label": "Party card: price line",
+          "type": "text",
+          "help": "Placeholders: {price}"
         }
       ]
     },

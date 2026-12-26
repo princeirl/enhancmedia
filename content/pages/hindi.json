@@ -17,7 +17,7 @@
       "label": "हमारी सेवाएँ देखें",
       "href": "#services"
     },
-    "image": "/uploads/2026/12/demo-customer.webp",
+    "image": null,
     "imageAlt": "फ़ोन पर Chai Junction का डेमो मेन्यू",
     "imageNote": "Chai Junction, हमारा बनाया एक डेमो। खोलकर देखें",
     "imageLink": "/local/chai-junction"
@@ -50,6 +50,7 @@
     ]
   },
   "demo": {
+    "show": false,
     "heading": "हमारा सिस्टम चलाकर देखिए",
     "text": "Chai Junction एक नमूना कैफ़े है। पहले ग्राहक बनकर खोलिए, बर्थडे क्लब जॉइन कीजिए, फिर “Owner view” में देखिए कि मालिक को क्या दिखता है।",
     "steps": [

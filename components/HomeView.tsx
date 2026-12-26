@@ -29,7 +29,7 @@ export function HomeView({ h, services, audiences, people, work, cta }: Props) {
     <>
       {/* Opening */}
       <section className="overflow-hidden bg-ink text-white">
-        <div className="container-x grid items-center gap-9 pt-9 md:gap-14 md:pt-20 lg:min-h-[min(calc(100svh-84px),820px)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] pb-0 lg:py-16">
+        <div className={`container-x grid items-center gap-9 pt-9 md:gap-14 md:pt-20 lg:min-h-[min(calc(100svh-84px),820px)] lg:py-16 ${h.hero.image ? "pb-0 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : "pb-14 md:pb-24"}`}>
           <div>
             <h1 className="display text-[clamp(2rem,10.6vw,2.9rem)] sm:text-6xl xl:text-[5.2rem]">
               {h.hero.headline.map((line, i) => (
@@ -80,8 +80,8 @@ export function HomeView({ h, services, audiences, people, work, cta }: Props) {
         </div>
       </section>
 
-      {/* See it working */}
-      <section className="bg-gold py-20 text-ink md:py-28">
+      {/* See it working: switched on or off in the admin panel */}
+      {h.demo.show && <section className="bg-gold py-20 text-ink md:py-28">
         <div className="container-x grid items-center gap-9 lg:gap-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <div>
             <h2 className="display text-[1.8rem] sm:text-5xl lg:text-[3.6rem]">{h.demo.heading}</h2>
@@ -103,7 +103,7 @@ export function HomeView({ h, services, audiences, people, work, cta }: Props) {
             </div>
           )}
         </div>
-      </section>
+      </section>}
 
       {/* Our work: only genuine, approved projects (placeholders in preview) */}
       {!!work?.projects.length && (

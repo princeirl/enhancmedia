@@ -17,7 +17,7 @@
       "label": "See our services",
       "href": "/services"
     },
-    "image": "/uploads/2026/12/demo-customer.webp",
+    "image": null,
     "imageAlt": "A phone showing the Chai Junction demo menu page",
     "imageNote": "Chai Junction, a demo we built. Open it",
     "imageLink": "/local/chai-junction"
@@ -28,6 +28,7 @@
     "itemLink": "See details"
   },
   "demo": {
+    "show": false,
     "heading": "See one of our systems working",
     "text": "Chai Junction is a sample cafe. Open it as a customer, join the birthday club, then switch to the owner’s view and see what happens next.",
     "steps": [

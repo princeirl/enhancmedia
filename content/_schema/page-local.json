@@ -207,6 +207,11 @@
           "help": "Placeholders: {business}"
         },
         {
+          "name": "adult",
+          "label": "18+ tick",
+          "type": "text"
+        },
+        {
           "name": "formNote",
           "label": "Form note",
           "type": "text"
@@ -310,12 +315,6 @@
           "type": "text"
         },
         {
-          "name": "whyAway",
-          "label": "Why away",
-          "type": "text",
-          "help": "Placeholders: {days}"
-        },
-        {
           "name": "msgSoon",
           "label": "Msg soon",
           "type": "textarea",
@@ -325,13 +324,7 @@
           "name": "msgToday",
           "label": "Msg today",
           "type": "textarea",
-          "help": "Placeholders: {name} {business} {code}"
-        },
-        {
-          "name": "msgAway",
-          "label": "Msg away",
-          "type": "textarea",
-          "help": "Placeholders: {name} {code}"
+          "help": "Placeholders: {name} {date} {business} {code}"
         },
         {
           "name": "openWhatsapp",
@@ -430,25 +423,54 @@
           "type": "text"
         },
         {
-          "name": "colVisit",
-          "label": "Col visit",
-          "type": "text"
-        },
-        {
           "name": "colCode",
           "label": "Col code",
           "type": "text"
         },
         {
-          "name": "visitToday",
-          "label": "Visit today",
+          "name": "offersHeading",
+          "label": "Offers heading",
           "type": "text"
         },
         {
-          "name": "visitAgo",
-          "label": "Visit ago",
-          "type": "text",
-          "help": "Placeholders: {days}"
+          "name": "offersNote",
+          "label": "Offers note",
+          "type": "text"
+        },
+        {
+          "name": "colOffer",
+          "label": "Col offer",
+          "type": "text"
+        },
+        {
+          "name": "colUsed",
+          "label": "Col used",
+          "type": "text"
+        },
+        {
+          "name": "colSale",
+          "label": "Col sale",
+          "type": "text"
+        },
+        {
+          "name": "offer1",
+          "label": "Offer 1",
+          "type": "text"
+        },
+        {
+          "name": "offer1Code",
+          "label": "Offer 1 code",
+          "type": "text"
+        },
+        {
+          "name": "offer2",
+          "label": "Offer 2",
+          "type": "text"
+        },
+        {
+          "name": "offer2Code",
+          "label": "Offer 2 code",
+          "type": "text"
         }
       ]
     }

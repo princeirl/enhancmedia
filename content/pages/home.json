@@ -40,15 +40,15 @@
         "text": "They choose to hear from the cafe on WhatsApp."
       },
       {
-        "title": "The owner sees who to invite back",
-        "text": "Birthdays, missed visits and offers used, in one place."
+        "title": "The owner sees what worked",
+        "text": "Upcoming birthdays, offers used and the sales they brought, in one place."
       }
     ],
     "button": {
       "label": "Try the demo",
       "href": "/local/chai-junction"
     },
-    "image": "/uploads/2026/12/demo-owner.webp",
+    "image": "/uploads/2026/12/demo-owner-2.webp",
     "imageAlt": "The owner’s view in the Chai Junction demo, with sample figures",
     "imageNote": "Sample figures"
   },

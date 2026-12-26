@@ -7,7 +7,7 @@ import type { LocalText } from "@/lib/content";
 // Everything stays in the visitor's browser and is gone when the page closes.
 
 type Text = LocalText["demo"];
-export type Member = { name: string; phone: string; day: number; month: number; visit: number; code: string; bill: number; isNew?: boolean };
+export type Member = { name: string; phone: string; day: number; month: number; code: string; bill: number; isNew?: boolean };
 type Shared = { business: string; members: Member[]; setMembers: (m: Member[]) => void };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -16,15 +16,17 @@ const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.g
 const addDays = (n: number) => { const t = today(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + n); };
 const show = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const rupees = (n: number) => n.toLocaleString("en-IN");
+// The same code the real sheet makes: BD and the last four digits of the number.
+const codeFor = (phone: string) => `BD${phone.slice(-4)}`;
 const firstName = (n: string) => n.split(" ")[0];
 
 export function sampleMembers(): Member[] {
-  const rows: [string, string, number, number, string, number][] = [
-    ["Riya Srivastava", "98XXX XX210", 5, 12, "CJ-4821", 0], ["Aman Kesarwani", "97XXX XX884", 0, 20, "CJ-3307", 0],
-    ["Neha Tripathi", "99XXX XX145", 74, 38, "CJ-9152", 0], ["Saif Ahmad", "88XXX XX672", 121, 46, "CJ-6640", 0],
-    ["Pooja Yadav", "70XXX XX539", 33, 6, "CJ-2718", 0], ["Vikas Gupta", "94XXX XX301", -9, 9, "CJ-5093", 1480], ["Anjali Mishra", "63XXX XX927", -17, 17, "CJ-8364", 960],
+  const rows: [string, string, number, number][] = [
+    ["Riya Srivastava", "98XXX X0210", 5, 0], ["Aman Kesarwani", "97XXX X3884", 0, 0],
+    ["Neha Tripathi", "99XXX X7145", 74, 0], ["Saif Ahmad", "88XXX X1672", 121, 0],
+    ["Pooja Yadav", "70XXX X2539", 33, 0], ["Vikas Gupta", "94XXX X8301", -9, 1480], ["Anjali Mishra", "63XXX X4927", -17, 960],
   ];
-  return rows.map(([name, phone, off, visit, code, bill]) => { const d = addDays(off); return { name, phone, day: d.getDate(), month: d.getMonth(), visit, code, bill }; });
+  return rows.map(([name, phone, off, bill]) => { const d = addDays(off); return { name, phone, day: d.getDate(), month: d.getMonth(), code: codeFor(phone), bill }; });
 }
 
 export function DemoForm({ business, members, setMembers, onOwner, t, button }: Shared & { onOwner: () => void; t: Text; button: string }) {
@@ -45,11 +47,9 @@ export function DemoForm({ business, members, setMembers, onOwner, t, button }: 
     if (!name) return fail("name", t.errName);
     if (!/^[6-9]\d{9}$/.test(phone)) return fail("phone", t.errPhone);
     if (!day || month < 0 || new Date(2024, month, day).getMonth() !== month) return fail("day", t.errBirthday);
-    if (!get("consent").checked) return fail("consent", t.errConsent);
+    if (!get("consent").checked || !get("adult").checked) return fail("consent", t.errConsent);
     if (members.some((m) => m.phone === phone)) return fail("phone", t.errRepeat);
-    let code = "";
-    do code = `CJ-${1000 + Math.floor(Math.random() * 9000)}`; while (members.some((m) => m.code === code));
-    const m: Member = { name, phone, day, month, visit: 0, code, bill: 0, isNew: true };
+    const m: Member = { name, phone, day, month, code: codeFor(phone), bill: 0, isNew: true };
     setMembers([...members, m]);
     setError("");
     setJoined(m);
@@ -59,7 +59,6 @@ export function DemoForm({ business, members, setMembers, onOwner, t, button }: 
     return (
       <div className="lb-ticket" ref={ticket} role="status">
         <h3>{fill(t.joined, { name: firstName(joined.name) })}</h3>
-        <output>{joined.code}</output>
         <p>{t.codeNote}</p>
         <div className="lb-actions"><button type="button" className="solid" onClick={onOwner}>{t.seeOwner}</button><button type="button" onClick={() => setJoined(null)}>{t.another}</button></div>
       </div>
@@ -74,6 +73,7 @@ export function DemoForm({ business, members, setMembers, onOwner, t, button }: 
         <select name="month" aria-label={t.monthLabel} defaultValue=""><option value="">{t.monthLabel}</option>{MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}</select>
       </div>
       <label className="ok"><input type="checkbox" name="consent" /><span>{fill(t.consent, { business })}</span></label>
+      <label className="ok"><input type="checkbox" name="adult" /><span>{t.adult}</span></label>
       <p className="err" role="alert">{error}</p>
       <button className="solid wide">{button}</button>
       <p className="lb-note">{t.formNote}</p>
@@ -88,9 +88,8 @@ function plan(m: Member, business: string, t: Text): { why: string; text: string
   const gap = Math.round((next.getTime() - now.getTime()) / 864e5);
   const v = { name: firstName(m.name), business, code: m.code, date: show(next) };
   if (gap === 0) return { why: t.whyToday, text: fill(t.msgToday, v) };
-  if (m.isNew) return { why: gap > 5 ? fill(t.whyNew, { date: show(addDays(gap - 5)) }) : fill(t.whySoon, { days: gap }), text: fill(t.msgSoon, v) };
-  if (gap <= 5) return { why: fill(t.whySoon, { days: gap }), text: fill(t.msgSoon, v) };
-  if (m.visit >= 30) return { why: fill(t.whyAway, { days: m.visit }), text: fill(t.msgAway, v) };
+  if (m.isNew) return { why: gap > 7 ? fill(t.whyNew, { date: show(addDays(gap - 7)) }) : fill(t.whySoon, { days: gap }), text: fill(t.msgSoon, v) };
+  if (gap <= 7) return { why: fill(t.whySoon, { days: gap }), text: fill(t.msgSoon, v) };
   return null;
 }
 
@@ -101,8 +100,10 @@ export function OwnerView({ business, members, setMembers, t }: Shared & { t: Te
   const due = members.flatMap((m) => { const p = m.bill ? null : plan(m, business, t); return p ? [{ m, p }] : []; });
   due.sort((a, b) => Number(!!b.m.isNew) - Number(!!a.m.isNew));
   const used = members.filter((m) => m.bill);
+  // Sample results for the two monthly offers.
+  const offers = [{ text: t.offer1, code: t.offer1Code, used: 3, sale: 1140 }, { text: t.offer2, code: t.offer2Code, used: 2, sale: 1080 }];
   const figures: [string | number, string][] = [
-    [members.length, t.figMembers], [due.filter((d) => !sent[d.m.code]).length, t.figPending], [used.length, t.figUsed], [`₹${rupees(used.reduce((s, m) => s + m.bill, 0))}`, t.figSales],
+    [members.length, t.figMembers], [due.filter((d) => !sent[d.m.code]).length, t.figPending], [used.length + offers.reduce((s, o) => s + o.used, 0), t.figUsed], [`₹${rupees(used.reduce((s, m) => s + m.bill, 0) + offers.reduce((s, o) => s + o.sale, 0))}`, t.figSales],
   ];
 
   async function copy(code: string, text: string) {
@@ -115,13 +116,13 @@ export function OwnerView({ business, members, setMembers, t }: Shared & { t: Te
     const f = e.currentTarget;
     const get = (id: string) => (f.elements.namedItem(id) as HTMLInputElement).value;
     let code = get("code").toUpperCase().replace(/\s/g, "");
-    if (/^\d{4}$/.test(code)) code = `CJ-${code}`;
+    if (/^\d{4}$/.test(code)) code = `BD${code}`;
     const m = members.find((x) => x.code === code);
     const bill = Math.round(Number(get("bill").replace(/[^\d.]/g, "")));
     if (!m) return setNote(t.badCode);
     if (m.bill) return setNote(t.usedCode);
     if (!(bill > 0)) return setNote(t.badBill);
-    setMembers(members.map((x) => (x === m ? { ...x, bill, visit: 0 } : x)));
+    setMembers(members.map((x) => (x === m ? { ...x, bill } : x)));
     f.reset();
     setNote(fill(t.redeemed, { name: m.name, bill: rupees(bill) }));
   }
@@ -146,11 +147,15 @@ export function OwnerView({ business, members, setMembers, t }: Shared & { t: Te
           <div><label htmlFor="lb-bill">{t.billLabel}</label><input id="lb-bill" name="bill" inputMode="numeric" /></div>
           <button className="solid">{t.redeemButton}</button>
         </form><p role="status"><b>{note}</b></p></div></section>
+      <section className="lb-band"><div className="lb-in"><h2>{t.offersHeading}</h2><p className="lb-note">{t.offersNote}</p>
+        <table><thead><tr><th>{t.colOffer}</th><th>{t.colCode}</th><th>{t.colUsed}</th><th>{t.colSale}</th></tr></thead>
+          <tbody>{offers.map((o) => (
+            <tr key={o.code}><td data-l={t.colOffer}><b>{o.text}</b></td><td data-l={t.colCode}>{o.code}</td><td data-l={t.colUsed}>{o.used}</td><td data-l={t.colSale}>₹{rupees(o.sale)}</td></tr>))}</tbody></table></div></section>
       <section className="lb-band"><div className="lb-in"><h2>{t.listHeading}</h2>
-        <table><thead><tr><th>{t.colName}</th><th>{t.colPhone}</th><th>{t.colBirthday}</th><th>{t.colVisit}</th><th>{t.colCode}</th></tr></thead>
+        <table><thead><tr><th>{t.colName}</th><th>{t.colPhone}</th><th>{t.colBirthday}</th><th>{t.colCode}</th></tr></thead>
           <tbody>{[...members].reverse().map((m) => (
             <tr key={m.code}><td data-l={t.colName}><b>{m.name}</b></td><td data-l={t.colPhone}>{m.phone}</td><td data-l={t.colBirthday}>{m.day} {MONTHS[m.month]}</td>
-              <td data-l={t.colVisit}>{m.visit ? fill(t.visitAgo, { days: m.visit }) : t.visitToday}</td><td data-l={t.colCode}>{m.code}{m.bill ? ` (₹${rupees(m.bill)})` : ""}</td></tr>))}</tbody></table></div></section>
+              <td data-l={t.colCode}>{m.code}{m.bill ? ` (₹${rupees(m.bill)})` : ""}</td></tr>))}</tbody></table></div></section>
     </>
   );
 }

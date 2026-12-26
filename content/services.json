@@ -251,7 +251,7 @@
     "offerings": [
       {
         "title": "Cafes and restaurants",
-        "text": "A QR menu, a birthday club, comeback offers and a clear record of the offers customers used."
+        "text": "A QR menu, a birthday club, two WhatsApp offers a month and a clear record of the offers customers used."
       },
       {
         "title": "Schools and coaching institutes",
@@ -270,8 +270,12 @@
         "text": "A page customers can open from a QR code, kept up to date without reprinting."
       },
       {
+        "title": "Google and social media",
+        "text": "Fresh photos, replies to reviews and offers on your Google profile, with regular reels and posts."
+      },
+      {
         "title": "Monthly report",
-        "text": "What was sent, who came back and which offers were used, in plain language."
+        "text": "What was sent, which offers were used and the sales they brought, in plain language."
       }
     ],
     "process": [
